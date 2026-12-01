@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Added clearance for navigation and export controls in narrow viewports.
+
 ## 2.1.0
 
 - Introduced the shared dashboard design, grouped sidebar and directly addressable workspaces.

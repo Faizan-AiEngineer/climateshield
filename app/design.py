@@ -95,9 +95,10 @@ STYLE = """
   .cs-panel-title {flex-wrap:wrap;gap:.12rem}
 }
 @media (max-width:640px) {
+  [data-testid="stMainBlockContainer"] {padding-top:3.85rem}
   [data-testid="stHorizontalBlock"] {flex-wrap:wrap;gap:.55rem}
   [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {min-width:min(100%,13.2rem);flex:1 1 100%}
-  .st-key-dashboard-toolbar {padding:0 2.25rem .42rem 2rem}
+  .st-key-dashboard-toolbar {padding:0 0 .42rem}
   .cs-facts-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .cs-chip {font-size:.76rem} .cs-map-title {padding:.43rem .55rem}
 }

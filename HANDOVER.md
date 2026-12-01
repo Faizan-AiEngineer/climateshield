@@ -2,7 +2,7 @@
 
 **B. Ready with documented limitations.** The local engineering project supports qualified historical mapping, a same-event change comparison, independently reserved temporal evaluation and transparent exposure scenarios. It remains a methods case study. Stronger research publication claims require independent reference labels and more events.
 
-[Open the verified local application](http://127.0.0.1:8504). The measurements below record the v2.0.0 engineering review. See [the changelog](CHANGELOG.md) for the v2.1.0 interface release.
+[Open the verified local application](http://127.0.0.1:8504). The measurements below record the v2.0.0 engineering review. See [the changelog](CHANGELOG.md) for the v2.1.1 interface release.
 
 ## Phase completion
 
