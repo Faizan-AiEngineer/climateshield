@@ -18,3 +18,7 @@ public assets + checksums
 - `report.py` validates fingerprint agreement and renders a documented case study. The Streamlit process contains no training endpoint, download credentials, or HTTP API for arbitrary raster paths.
 
 GeoTIFF is used for masks and features, columnar Parquet for cell-level analysis, CSV for interoperability, and JSON for evidence manifests. The application does not need a database or external basemap. Processing uses bounded windows and one numerical worker. The configuration and manifest schema can be extended for additional pilots after checking regional data comparability.
+
+## v2 acquisition and transfer
+
+The v2 CLI uses a separate artifacts/v2 tree. Pinned GFM bundles flow through the resumable acquisition stage, a partitioned single-timestamp atlas, the buffered transfer benchmark, fixed-vintage inventory overlap and the final research report. Stage fingerprints and output hashes govern cache reuse. The UI serializes mapped evidence and diagnostic scores without launching the pipeline. Git tag v1.0.0 and research/baseline retain the original evidence.

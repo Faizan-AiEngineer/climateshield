@@ -10,7 +10,7 @@ import psutil
 
 
 @contextmanager
-def measured(root, stage):
+def measured(root, stage, *, namespace=""):
     process = psutil.Process()
     stop = Event()
     peak = process.memory_info().rss
@@ -32,7 +32,7 @@ def measured(root, stage):
     finally:
         stop.set()
         observer.join()
-        log = root / "artifacts" / "runtime.jsonl"
+        log = root / "artifacts" / namespace / "runtime.jsonl"
         log.parent.mkdir(parents=True, exist_ok=True)
         entry = {
             "stage": stage,

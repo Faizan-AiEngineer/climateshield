@@ -1,0 +1,9 @@
+{
+  "input_fingerprint": "bd9fa70f7b64f73f48ef3e289dfebb60cd6f6e8685aa7c76ced58bce5d365caa",
+  "processed_hashes_matched": 10,
+  "benchmark_records_reproduced": 10,
+  "exposure_csv_hashes_matched": 4,
+  "report_figure_hash_matched": true,
+  "report_generated": true,
+  "raw_inputs": "Hard links to already acquired, checksum-verified sources"
+}

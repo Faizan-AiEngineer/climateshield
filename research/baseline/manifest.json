@@ -1,0 +1,68 @@
+{
+  "baseline": "1.0.0",
+  "recorded_utc": "2026-12-01T09:49:11.633368+00:00",
+  "pre_change_git_status": "A  .dockerignore\nA  .gitattributes\nA  .github/workflows/checks.yml\nA  .gitignore\nA  ARCHITECTURE.md\nA  BENCHMARKS.md\nA  CASE_STUDY.md\nA  CHANGELOG.md\nA  CITATION.cff\nA  CONTRIBUTING.md\nA  DATA_DICTIONARY.md\nA  DATA_SOURCES.md\nA  Dockerfile\nA  FAILURE_ANALYSIS.md\nA  HANDOVER.md\nA  LICENSE\nA  LIMITATIONS.md\nA  METHODOLOGY.md\nA  MODEL_CARD.md\nA  PROGRESS.md\nA  README.md\nA  REPRODUCIBILITY.md\nA  SECURITY.md\nA  app/presentation.py\nA  app/streamlit_app.py\nA  artifacts/README.md\nA  configs/pilot.json\nA  configs/sources.json\nA  data/README.md\nA  docs/CRITICAL_REVIEW.md\nA  docs/INTERVIEW.md\nA  docs/PORTFOLIO.md\nA  docs/PROTOCOL.md\nA  docs/RELEASE_FILES.md\nA  docs/SCREENSHOTS.md\nA  docs/screenshots/01-overview.png\nA  docs/screenshots/02-observations.png\nA  docs/screenshots/03-exposure.png\nA  docs/screenshots/04-sensitivity.png\nA  docs/screenshots/05-rainfall.png\nA  docs/screenshots/06-laboratory.png\nA  docs/screenshots/07-lineage.png\nA  docs/screenshots/08-exports.png\nA  docs/screenshots/09-september-refusal.png\nA  docs/screenshots/10-reliability.png\nA  docs/screenshots/11-mobile.png\nA  pyproject.toml\nA  requirements-lock.txt\nA  research.md\nA  scripts-env.ps1\nA  src/climateshield/__init__.py\nA  src/climateshield/__main__.py\nA  src/climateshield/boundaries.py\nA  src/climateshield/exposure.py\nA  src/climateshield/features.py\nA  src/climateshield/grid.py\nA  src/climateshield/models.py\nA  src/climateshield/observations.py\nA  src/climateshield/processing.py\nA  src/climateshield/registry.py\nA  src/climateshield/remote_crop.py\nA  src/climateshield/report.py\nA  src/climateshield/runtime.py\nA  tests/test_application.py\nA  tests/test_artifact_integrity.py\nA  tests/test_exposure.py\nA  tests/test_foundation.py\nA  tests/test_models.py",
+  "pre_change_index_tree": "bd9a5e4df7baf8da371726eb07dd9ee791a4fd0b",
+  "files": {
+    "configs/pilot.json": {
+      "sha256": "36f912b1000bd12f905ff3e0c0dd1b7e2014258045e07ed90ebc2d4911aa558b",
+      "bytes": 418
+    },
+    "configs/sources.json": {
+      "sha256": "8f7f88da100c7474c9dcef9821a8068938c2ff324455d4467786839da6e7af13",
+      "bytes": 24048
+    },
+    "docs/PROTOCOL.md": {
+      "sha256": "f5b6eb38e79f1f165b7f3d69c63f1bd07ff643c7f709dde6327fc9aae1951695",
+      "bytes": 3461
+    },
+    "requirements-lock.txt": {
+      "sha256": "63d0f6ecfa826c532e6913e047eaa77339a9b9f036fdf3172e1f43cfe7d521d8",
+      "bytes": 1341
+    },
+    "data/processed/quality.json": {
+      "sha256": "df1f10adea58af423249b5eccc750eed96edf8d56cd2ccb4c4e53e177ef82247",
+      "bytes": 4028
+    },
+    "artifacts/benchmark.json": {
+      "sha256": "cb9ba38e82749b168526c165dca9d7be462c088948ad3327cc088a2396059c0d",
+      "bytes": 18950
+    },
+    "artifacts/exposure.json": {
+      "sha256": "ada2db09057ac6b956fd5122a514907ed510ee6c84a4c5e3bbecd80b50107cae",
+      "bytes": 925
+    },
+    "artifacts/exposure.csv": {
+      "sha256": "28423556029747fe502647485a0aa7e0d8805053d2bf8b158b95e9837a29fb97",
+      "bytes": 1036
+    },
+    "artifacts/holdout_scores.parquet": {
+      "sha256": "14c93271f3be5f9eda0f2a64c0e6b7b03bd41ab72b7a9fb023dcd6fcc596a3f5",
+      "bytes": 503676
+    },
+    "artifacts/runtime.jsonl": {
+      "sha256": "9f84b8e6505ce1d0d4b0a90257b5736c9e5a803459a51d471c9bfa3c84efc8fc",
+      "bytes": 2475
+    },
+    "artifacts/clean-replay.json": {
+      "sha256": "8a4637bcc2fe4a265bfda7b5e73e5943ad4ba4093f77ae3fbeba73f08a0f0a82",
+      "bytes": 352
+    },
+    "artifacts/browser-check.json": {
+      "sha256": "a7e2c3a736473d034cabb1e79cef993918d349ad91fc411f1b55a6d3f25e7d8d",
+      "bytes": 706
+    },
+    "artifacts/dependency-audit.json": {
+      "sha256": "2853b4da9a8cd09d17332d8b37111318fb4002926b53dac93486fcb0a533c8a1",
+      "bytes": 4338
+    },
+    "artifacts/secret-scan.json": {
+      "sha256": "8b26826aae9b6a921d66f02e2a9e930d1e04b67d07a3ebbc4f524fd703ec8682",
+      "bytes": 2585
+    },
+    "output/pdf/dadu-manchar-2022.pdf": {
+      "sha256": "a9c8ed916ce8d5b5f4d9d88f6907622bb9d5efed63c4b9e747453cef9fa737c7",
+      "bytes": 73892
+    }
+  }
+}

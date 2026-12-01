@@ -1,0 +1,124 @@
+{
+  "fingerprint": "bd9fa70f7b64f73f48ef3e289dfebb60cd6f6e8685aa7c76ced58bce5d365caa",
+  "config": {
+    "name": "Dadu\u2013Manchar, Sindh, Pakistan",
+    "bbox": [
+      67.45,
+      26.25,
+      68.4,
+      27.15
+    ],
+    "primary": "2022-08-30",
+    "secondary": "2022-09-06",
+    "cutoff": "2022-06-01",
+    "grid_crs": "+proj=laea +lat_0=26.7 +lon_0=67.925 +datum=WGS84 +units=m +no_defs",
+    "resolution_m": 250,
+    "observation_resolution_m": 25,
+    "minimum_valid_fraction": 0.9,
+    "dry_maximum": 0.05,
+    "flood_minimum": 0.5,
+    "phase1_limit_gib": 15
+  },
+  "grid": {
+    "width": 380,
+    "height": 400,
+    "crs": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",26.7],PARAMETER[\"longitude_of_center\",67.925],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "transform": [
+      250.0,
+      0.0,
+      -47500.0,
+      0.0,
+      -250.0,
+      50000.0
+    ]
+  },
+  "pilot_km2": 9427.34125,
+  "boundary_overlap_km2": 0.0,
+  "critical_feature_missing_cells": 0,
+  "observations": {
+    "2022-08-30": {
+      "state_area_km2": {
+        "Unknown / outside": 2178.623125,
+        "Observed dry": 3869.285625,
+        "Mapped inundation": 539.833125,
+        "Reference water": 463.413125,
+        "Excluded": 597.7175,
+        "Advisory flag": 1778.46875
+      },
+      "source_codes": {
+        "ensemble_flood_extent": [
+          0,
+          1,
+          255
+        ],
+        "exclusion_mask": [
+          0,
+          1,
+          255
+        ],
+        "reference_water_mask": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "advisory_flags": [
+          0,
+          1,
+          2,
+          3,
+          255
+        ]
+      },
+      "label_flooded_cells": 7033,
+      "label_dry_cells": 45274,
+      "reliable_land_fraction": 0.46769482859231387
+    },
+    "2022-09-06": {
+      "state_area_km2": {
+        "Unknown / outside": 9427.34125
+      },
+      "source_codes": {
+        "ensemble_flood_extent": [
+          255
+        ],
+        "exclusion_mask": [
+          255
+        ],
+        "reference_water_mask": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "advisory_flags": [
+          255
+        ]
+      },
+      "label_flooded_cells": 0,
+      "label_dry_cells": 0,
+      "reliable_land_fraction": 0.0
+    }
+  },
+  "missing_sources": [],
+  "feature_coverage": {
+    "elevation_m": 1.0,
+    "slope_deg": 1.0,
+    "curvature_m_inv": 1.0,
+    "local_relief_m": 1.0,
+    "monsoon_normal_mm": 1.0
+  },
+  "common_observed_land_km2": 0.0,
+  "outputs": {
+    "districts.tif": "6c446e15c6cb899ee82b1424639d6ba4f78b017ec9bf0384d3e28e00ff7420c4",
+    "districts.geojson": "d471f568a8812c98ece484c111a9e15640a488608ca4467562b50eb989ee2268",
+    "district_lookup.json": "576901cdc450def65c41f839e223640f4c1d280362bda5c06d7a396cef8bfed4",
+    "pilot.tif": "cc4f336e179cac502311d720a2fba4a6699d69501873be957005e853d3578d14",
+    "features.tif": "169fc1058cb7b0784b9518ff2cf2d2b7033b92b797fbc6959e42d5ae1a17ac36",
+    "observations.parquet": "f2464c80eb346ddb919480c3d1925acffbc9ebc59172700ece1222d1450ec8bc",
+    "rainfall_monthly.csv": "3db9743ddf6c642b7a79ca9a8bc74a38de5fcad68b40a6ac98159a123199d422",
+    "observation_2022-08-30.tif": "1d2b4696df6e26c800675680ce41924f6d78a8413872580f13113ee89ebcb99a",
+    "observation_2022-09-06.tif": "a12da3955e6abd189a10c938d74e25f692ec35fe2983ddea7731fdcf60eb96f4",
+    "change.tif": "383644b439d6c2a10c0cf11e9ba0415d0b38e7cde998664a7843947ce2a432b5"
+  }
+}

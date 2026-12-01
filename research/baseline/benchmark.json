@@ -1,0 +1,733 @@
+{
+  "data_fingerprint": "bd9fa70f7b64f73f48ef3e289dfebb60cd6f6e8685aa7c76ced58bce5d365caa",
+  "protocol_sha256": "f5b6eb38e79f1f165b7f3d69c63f1bd07ff643c7f709dde6327fc9aae1951695",
+  "primary_date": "2022-08-30",
+  "cutoff": "2022-06-01",
+  "seed": 427,
+  "missing_sources": [],
+  "benchmark_implementation_sha256": "c1e43a2f1a56b3bbc671e0dcac114dbec2563e7b7b270c17062b20988f860f98",
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "rasterio": "1.5.2"
+  },
+  "scope": "Same-event geographic transfer within the supported pilot footprint",
+  "experiments": [
+    {
+      "id": "84a0f4cd1f53",
+      "model": "Prevalence",
+      "feature_set": "terrain",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m"
+      ],
+      "configuration": {},
+      "development_average_precision": 0.0842513706524233,
+      "trials": [
+        {
+          "configuration": {},
+          "average_precision": 0.0842513706524233
+        }
+      ],
+      "test": {
+        "average_precision": 0.2131171067738232,
+        "roc_auc": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "brier": 0.17990351937953547,
+        "brier_skill": 0.0,
+        "iou": 0.0,
+        "confusion_matrix": [
+          [
+            5483,
+            0
+          ],
+          [
+            1485,
+            0
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.086,
+      "working_set_at_completion_mib": 240.1
+    },
+    {
+      "id": "7e8c58f2eb1c",
+      "model": "Terrain heuristic",
+      "feature_set": "terrain",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m"
+      ],
+      "configuration": {},
+      "development_average_precision": 0.19666552356246847,
+      "trials": [
+        {
+          "configuration": {},
+          "average_precision": 0.19666552356246847
+        }
+      ],
+      "test": {
+        "average_precision": 0.39295315740731773,
+        "roc_auc": 0.6677232535704175,
+        "precision": 0.4500574052812859,
+        "recall": 0.26397306397306397,
+        "f1": 0.33276740237691,
+        "balanced_accuracy": 0.5883060650888483,
+        "brier": 0.17130804581480608,
+        "brier_skill": 0.047778240216612256,
+        "iou": 0.19959266802443992,
+        "confusion_matrix": [
+          [
+            5004,
+            479
+          ],
+          [
+            1093,
+            392
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.126,
+      "working_set_at_completion_mib": 241.5
+    },
+    {
+      "id": "67b23395a91f",
+      "model": "Logistic regression",
+      "feature_set": "terrain",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m"
+      ],
+      "configuration": {
+        "C": 1.0
+      },
+      "development_average_precision": 0.15686564013305526,
+      "trials": [
+        {
+          "configuration": {
+            "C": 0.1
+          },
+          "average_precision": 0.15630927467123704
+        },
+        {
+          "configuration": {
+            "C": 1.0
+          },
+          "average_precision": 0.15686564013305526
+        }
+      ],
+      "test": {
+        "average_precision": 0.37332930232838724,
+        "roc_auc": 0.6802673829301589,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "brier": 0.17905941605567932,
+        "brier_skill": 0.0046919778266003576,
+        "iou": 0.0,
+        "confusion_matrix": [
+          [
+            5483,
+            0
+          ],
+          [
+            1485,
+            0
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.572,
+      "working_set_at_completion_mib": 243.4
+    },
+    {
+      "id": "8a4e4d9971ed",
+      "model": "Random Forest",
+      "feature_set": "terrain",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m"
+      ],
+      "configuration": {
+        "max_depth": 8
+      },
+      "development_average_precision": 0.15870855530673617,
+      "trials": [
+        {
+          "configuration": {
+            "max_depth": 8
+          },
+          "average_precision": 0.15870855530673617
+        },
+        {
+          "configuration": {
+            "max_depth": 14
+          },
+          "average_precision": 0.15194246622864804
+        }
+      ],
+      "test": {
+        "average_precision": 0.34887265618476393,
+        "roc_auc": 0.6720781282335176,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "brier": 0.18488146765155875,
+        "brier_skill": -0.027670099446589935,
+        "iou": 0.0,
+        "confusion_matrix": [
+          [
+            5483,
+            0
+          ],
+          [
+            1485,
+            0
+          ]
+        ]
+      },
+      "elapsed_seconds": 36.306,
+      "working_set_at_completion_mib": 245.6
+    },
+    {
+      "id": "a76d362393a4",
+      "model": "Histogram Gradient Boosting",
+      "feature_set": "terrain",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m"
+      ],
+      "configuration": {
+        "max_leaf_nodes": 15
+      },
+      "development_average_precision": 0.1605479714628268,
+      "trials": [
+        {
+          "configuration": {
+            "max_leaf_nodes": 15
+          },
+          "average_precision": 0.1605479714628268
+        },
+        {
+          "configuration": {
+            "max_leaf_nodes": 31
+          },
+          "average_precision": 0.15832520995100885
+        }
+      ],
+      "test": {
+        "average_precision": 0.3537622182745035,
+        "roc_auc": 0.6920578512954949,
+        "precision": 0.21428571428571427,
+        "recall": 0.00404040404040404,
+        "f1": 0.007931262392597489,
+        "balanced_accuracy": 0.5000140010353397,
+        "brier": 0.18576159258161812,
+        "brier_skill": -0.03256230463020615,
+        "iou": 0.003981420039814201,
+        "confusion_matrix": [
+          [
+            5461,
+            22
+          ],
+          [
+            1479,
+            6
+          ]
+        ]
+      },
+      "elapsed_seconds": 6.257,
+      "working_set_at_completion_mib": 246.6
+    },
+    {
+      "id": "0938fc5d530b",
+      "model": "Prevalence",
+      "feature_set": "terrain_rainfall",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m",
+        "monsoon_normal_mm"
+      ],
+      "configuration": {},
+      "development_average_precision": 0.0842513706524233,
+      "trials": [
+        {
+          "configuration": {},
+          "average_precision": 0.0842513706524233
+        }
+      ],
+      "test": {
+        "average_precision": 0.2131171067738232,
+        "roc_auc": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "brier": 0.17990351937953547,
+        "brier_skill": 0.0,
+        "iou": 0.0,
+        "confusion_matrix": [
+          [
+            5483,
+            0
+          ],
+          [
+            1485,
+            0
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.043,
+      "working_set_at_completion_mib": 246.6
+    },
+    {
+      "id": "95821d467d10",
+      "model": "Terrain heuristic",
+      "feature_set": "terrain_rainfall",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m",
+        "monsoon_normal_mm"
+      ],
+      "configuration": {},
+      "development_average_precision": 0.19666552356246847,
+      "trials": [
+        {
+          "configuration": {},
+          "average_precision": 0.19666552356246847
+        }
+      ],
+      "test": {
+        "average_precision": 0.39295315740731773,
+        "roc_auc": 0.6677232535704175,
+        "precision": 0.4500574052812859,
+        "recall": 0.26397306397306397,
+        "f1": 0.33276740237691,
+        "balanced_accuracy": 0.5883060650888483,
+        "brier": 0.17130804581480608,
+        "brier_skill": 0.047778240216612256,
+        "iou": 0.19959266802443992,
+        "confusion_matrix": [
+          [
+            5004,
+            479
+          ],
+          [
+            1093,
+            392
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.129,
+      "working_set_at_completion_mib": 246.8
+    },
+    {
+      "id": "47ff8e690ec2",
+      "model": "Logistic regression",
+      "feature_set": "terrain_rainfall",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m",
+        "monsoon_normal_mm"
+      ],
+      "configuration": {
+        "C": 1.0
+      },
+      "development_average_precision": 0.27863637251348683,
+      "trials": [
+        {
+          "configuration": {
+            "C": 0.1
+          },
+          "average_precision": 0.27797129836451184
+        },
+        {
+          "configuration": {
+            "C": 1.0
+          },
+          "average_precision": 0.27863637251348683
+        }
+      ],
+      "test": {
+        "average_precision": 0.41286858067734344,
+        "roc_auc": 0.7049210568816624,
+        "precision": 0.723404255319149,
+        "recall": 0.06868686868686869,
+        "f1": 0.12546125461254612,
+        "balanced_accuracy": 0.5307869871429967,
+        "brier": 0.1584174633026123,
+        "brier_skill": 0.11943099362939569,
+        "iou": 0.06692913385826772,
+        "confusion_matrix": [
+          [
+            5444,
+            39
+          ],
+          [
+            1383,
+            102
+          ]
+        ]
+      },
+      "elapsed_seconds": 0.497,
+      "working_set_at_completion_mib": 248.4
+    },
+    {
+      "id": "d0c3c37ee6be",
+      "model": "Random Forest",
+      "feature_set": "terrain_rainfall",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m",
+        "monsoon_normal_mm"
+      ],
+      "configuration": {
+        "max_depth": 8
+      },
+      "development_average_precision": 0.2082973418745415,
+      "trials": [
+        {
+          "configuration": {
+            "max_depth": 8
+          },
+          "average_precision": 0.2082973418745415
+        },
+        {
+          "configuration": {
+            "max_depth": 14
+          },
+          "average_precision": 0.1768439367693396
+        }
+      ],
+      "test": {
+        "average_precision": 0.31775364477874213,
+        "roc_auc": 0.6907470964738884,
+        "precision": 0.2608695652173913,
+        "recall": 0.00404040404040404,
+        "f1": 0.007957559681697613,
+        "balanced_accuracy": 0.5004699558046266,
+        "brier": 0.1709489515932213,
+        "brier_skill": 0.04977427799743639,
+        "iou": 0.0039946737683089215,
+        "confusion_matrix": [
+          [
+            5466,
+            17
+          ],
+          [
+            1479,
+            6
+          ]
+        ]
+      },
+      "elapsed_seconds": 28.008,
+      "working_set_at_completion_mib": 248.1
+    },
+    {
+      "id": "93c9b35f1eaf",
+      "model": "Histogram Gradient Boosting",
+      "feature_set": "terrain_rainfall",
+      "features": [
+        "elevation_m",
+        "slope_deg",
+        "curvature_m_inv",
+        "local_relief_m",
+        "monsoon_normal_mm"
+      ],
+      "configuration": {
+        "max_leaf_nodes": 31
+      },
+      "development_average_precision": 0.21107819065915817,
+      "trials": [
+        {
+          "configuration": {
+            "max_leaf_nodes": 15
+          },
+          "average_precision": 0.1738888007962855
+        },
+        {
+          "configuration": {
+            "max_leaf_nodes": 31
+          },
+          "average_precision": 0.21107819065915817
+        }
+      ],
+      "test": {
+        "average_precision": 0.2886652550726368,
+        "roc_auc": 0.6624954020722762,
+        "precision": 0.2606263982102908,
+        "recall": 0.1569023569023569,
+        "f1": 0.1958806221101303,
+        "balanced_accuracy": 0.518173957951452,
+        "brier": 0.2311204201161271,
+        "brier_skill": -0.28469093274679813,
+        "iou": 0.10857409133271202,
+        "confusion_matrix": [
+          [
+            4822,
+            661
+          ],
+          [
+            1252,
+            233
+          ]
+        ]
+      },
+      "elapsed_seconds": 3.822,
+      "working_set_at_completion_mib": 250.6
+    }
+  ],
+  "failures": [],
+  "ranking_supported": true,
+  "probability_supported": false,
+  "split": {
+    "edge": "north",
+    "development_cells": 39478,
+    "holdout_cells": 6968,
+    "development_groups": 19,
+    "holdout_groups": 10,
+    "development_prevalence": 0.10263944475404023,
+    "holdout_prevalence": 0.2131171067738232
+  },
+  "selected": "47ff8e690ec2",
+  "calibrated_test": {
+    "average_precision": 0.41286858067734344,
+    "roc_auc": 0.7049210568816624,
+    "precision": 0.7183098591549296,
+    "recall": 0.10303030303030303,
+    "f1": 0.18021201413427562,
+    "balanced_accuracy": 0.5460436942837088,
+    "brier": 0.1565022051262012,
+    "brier_skill": 0.13007702314019454,
+    "iou": 0.09902912621359224,
+    "confusion_matrix": [
+      [
+        5423,
+        60
+      ],
+      [
+        1332,
+        153
+      ]
+    ]
+  },
+  "calibration": [
+    {
+      "mean_predicted": 0.01601749602989459,
+      "observed_rate": 0.06199770378874857
+    },
+    {
+      "mean_predicted": 0.03532322825986269,
+      "observed_rate": 0.10218140068886337
+    },
+    {
+      "mean_predicted": 0.0513367535922907,
+      "observed_rate": 0.15384615384615385
+    },
+    {
+      "mean_predicted": 0.07172697892603946,
+      "observed_rate": 0.13662456946039037
+    },
+    {
+      "mean_predicted": 0.10418626515763525,
+      "observed_rate": 0.1859931113662457
+    },
+    {
+      "mean_predicted": 0.16787338004836538,
+      "observed_rate": 0.2927669345579793
+    },
+    {
+      "mean_predicted": 0.3061066969887404,
+      "observed_rate": 0.330654420206659
+    },
+    {
+      "mean_predicted": 0.4561560685052265,
+      "observed_rate": 0.44087256027554533
+    }
+  ],
+  "intervals": {
+    "supported": true,
+    "blocks": 10,
+    "resamples": 199,
+    "models": {
+      "terrain \u00b7 Prevalence": {
+        "ap_gain_over_prevalence": [
+          0.0,
+          0.0
+        ],
+        "brier_skill": [
+          0.0,
+          0.0
+        ]
+      },
+      "terrain \u00b7 Terrain heuristic": {
+        "ap_gain_over_prevalence": [
+          0.03904050475623446,
+          0.30912133298442557
+        ],
+        "brier_skill": [
+          -0.266087061270491,
+          0.23813563209197486
+        ]
+      },
+      "terrain \u00b7 Logistic regression": {
+        "ap_gain_over_prevalence": [
+          0.04944146497909079,
+          0.2731818370513126
+        ],
+        "brier_skill": [
+          -0.04416984279610785,
+          0.050110048415165226
+        ]
+      },
+      "terrain \u00b7 Random Forest": {
+        "ap_gain_over_prevalence": [
+          0.03344736045038492,
+          0.25054198124550986
+        ],
+        "brier_skill": [
+          -0.10110342815697901,
+          0.05688931850640159
+        ]
+      },
+      "terrain \u00b7 Histogram Gradient Boosting": {
+        "ap_gain_over_prevalence": [
+          0.03616688282060674,
+          0.25653143609573903
+        ],
+        "brier_skill": [
+          -0.10386254397528646,
+          0.049695036808284604
+        ]
+      },
+      "terrain_rainfall \u00b7 Prevalence": {
+        "ap_gain_over_prevalence": [
+          0.0,
+          0.0
+        ],
+        "brier_skill": [
+          0.0,
+          0.0
+        ]
+      },
+      "terrain_rainfall \u00b7 Terrain heuristic": {
+        "ap_gain_over_prevalence": [
+          0.03904050475623446,
+          0.30912133298442557
+        ],
+        "brier_skill": [
+          -0.266087061270491,
+          0.23813563209197486
+        ]
+      },
+      "terrain_rainfall \u00b7 Logistic regression": {
+        "ap_gain_over_prevalence": [
+          0.0556001883145337,
+          0.33803142570938777
+        ],
+        "brier_skill": [
+          -0.01648560241436283,
+          0.2955683858747826
+        ]
+      },
+      "terrain_rainfall \u00b7 Random Forest": {
+        "ap_gain_over_prevalence": [
+          0.005601226294313243,
+          0.34389247476013407
+        ],
+        "brier_skill": [
+          -0.04500636923750898,
+          0.15361084000599154
+        ]
+      },
+      "terrain_rainfall \u00b7 Histogram Gradient Boosting": {
+        "ap_gain_over_prevalence": [
+          -0.017485566945590746,
+          0.37343983536728653
+        ],
+        "brier_skill": [
+          -0.5734956281044993,
+          0.02773928375895673
+        ]
+      },
+      "Selected sigmoid calibration": {
+        "ap_gain_over_prevalence": [
+          0.0556001883145337,
+          0.33803142570938777
+        ],
+        "brier_skill": [
+          -0.0004368478294044838,
+          0.30192809101440216
+        ]
+      }
+    }
+  },
+  "probability_reason": "Calibration was assessed against the reference labels for one event. External event validation is required before publishing numeric flood probabilities.",
+  "refusal": null,
+  "split_sensitivity": [
+    {
+      "split": "spatial",
+      "block_m": 10000,
+      "average_precision": 0.29914303959327704
+    },
+    {
+      "split": "spatial",
+      "block_m": 30000,
+      "average_precision": 0.23502964387750705
+    },
+    {
+      "split": "random",
+      "block_m": null,
+      "average_precision": 0.3031878456108203
+    }
+  ],
+  "heldout_permutation": [
+    {
+      "feature": "elevation_m",
+      "ap_change": 0.09229922594624757
+    },
+    {
+      "feature": "slope_deg",
+      "ap_change": 0.04064676681717233
+    },
+    {
+      "feature": "curvature_m_inv",
+      "ap_change": 0.021689690076561075
+    },
+    {
+      "feature": "local_relief_m",
+      "ap_change": 0.03639417013396673
+    },
+    {
+      "feature": "monsoon_normal_mm",
+      "ap_change": -0.016844045492261595
+    }
+  ],
+  "artifacts": {
+    "holdout_scores.parquet": "14c93271f3be5f9eda0f2a64c0e6b7b03bd41ab72b7a9fb023dcd6fcc596a3f5",
+    "relative_scores.parquet": "2d1f58d2a16d0b70e81ae4ddb527525af85c9bb70ed2d8fc2319a830a138da62"
+  }
+}

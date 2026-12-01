@@ -1,0 +1,22 @@
+{
+  "data_fingerprint": "bd9fa70f7b64f73f48ef3e289dfebb60cd6f6e8685aa7c76ced58bce5d365caa",
+  "refusals": {
+    "2022-09-06": "No reliable observed land within the pilot. Exposure withheld.",
+    "change": "Comparison withheld because the validated footprints share no observed land."
+  },
+  "change": null,
+  "population_reconciliation": [
+    {
+      "date": "2022-08-30",
+      "district_sum": 80389.5740577014,
+      "direct_total": 80389.57405758988,
+      "difference_people": 1.1151132639497519e-07
+    }
+  ],
+  "outputs": {
+    "exposure.csv": "28423556029747fe502647485a0aa7e0d8805053d2bf8b158b95e9837a29fb97",
+    "scenarios.csv": "10b3bd90e432fb20dee722a5c0deac30ee7725e3924eb67bb9cf78e1d8d365c2",
+    "land_cover.csv": "3d5932d258f0f820b3f1fa86691ade76f1593c9449ba4ff4dc993a1d3b59a4ea",
+    "relative-thresholds.csv": "f38080eb49d39717e3b574f04ab65c74b12a540afef5e15084977c752980b8f3"
+  }
+}

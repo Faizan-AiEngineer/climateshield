@@ -1,75 +1,51 @@
-# ClimateShield AI v1.0.0 handover
+# ClimateShield AI v2.0.0 handover
 
-## Overall status
+**B. Ready with documented limitations.** The local engineering project supports qualified historical mapping, a same-event change comparison, independently reserved temporal evaluation and transparent exposure scenarios. It remains a methods case study. Stronger research publication claims require independent reference labels and more events.
 
-**B. Ready with documented limitations.** The implemented engineering case study, pipeline, local app and exports were verified on Windows. The study does not support an independent-event research preprint. The repository, announcement and manuscript remain local. Release files are staged in Git. This workstation has no configured Git author identity.
+[Open the verified local application](http://127.0.0.1:8504). The repository and publication drafts remain local.
 
-The verified server is running at [127.0.0.1:8503](http://127.0.0.1:8503). This is a loopback service for the workstation.
+## Phase completion
 
-## Phase-by-phase completion
-
-| Phase | Outcome |
+| Phase | Actual disposition |
 |---|---|
-| 1. Geospatial data foundation | Pinned and validated 17 real assets across GFM, GLO-30, CHIRPS, WorldCover, WorldPop and WFP boundaries. The 25 m observation grid nests inside the 250 m equal-area analysis grid. |
-| 2. Modelling and validation | Executed the frozen protocol on 39,478 development cells and 6,968 north-edge holdout cells. Compared five methods in two feature sets and published supported relative scores with an applicability mask. Numeric flood probabilities are withheld. |
-| 3. Exposure and scenarios | Reconciled native-grid population allocation and land-class areas. Reported district and boundary sensitivity, advisory handling, classification thresholds, population allocation and offline relative score thresholds. September exposure and change were withheld. |
-| 4. Application | Eight workspaces read validated files. The app includes maps, district and observation controls, exposure and rainfall charts, calibration and relative scores, provenance and exports. |
-| 5. Research case study | Produced the frozen benchmark, historical case study, sensitivity analysis, negative findings, manuscript outline and technical interview material. |
-| 6. Release verification | Reproduced the pipeline in a clean environment, ran automated and security checks, verified desktop and mobile browser behavior and exports, and rendered both pages of the case-study PDF. |
+| 7 · Baseline audit | Preserved v1 in a local Git tag, verified original artifact hashes, reproduced v1 in a separate Windows environment, audited CHIRPS and quantified the strong-comparator interval. |
+| 8 · Data expansion | Acquired and pinned four complete additional GFM bundles. Qualified two regions and three episode IDs, with the v4 processing shift labelled exploratory. Older composite products remain outside the prospective cutoff protocol. |
+| 9 · Observation intelligence | Atlas records quality classes, coverage, dates, source versions and a multi-date union. The alternate September scene allows a valid common-land comparison. The untouched 6 September refusal remains. |
+| 10 · Model and features | Compared five methods on identical evaluation rows, tested independent episodes, froze split keys and evaluated a local elevation residual. A nested training fold lacked both classes and was withheld. |
+| 11 · Calibration and explanation | Separated calibration with a 5 km buffer. Added Brier-skill intervals, paired AP, calibration intercept/slope, locality checks, contributions and risk–coverage results. Numeric flood probabilities remain unsupported. |
+| 12 · Exposure | Reconciled fixed-vintage overlap for four Dadu dates and recorded class and allocation sensitivity. No historical infrastructure or Larkana exposure estimate qualified. |
+| 13 · Application | Added the historical atlas and transfer and reliability views alongside the existing workspaces. Added checked v2 PDF and tabular evidence downloads and maps of coverage/withholding. |
+| 14 · Engineering | Added resumable source acquisition, versioned stage outputs, checksum caches and partitioned observation tables. Measured cold and cached stages and single-model fit/prediction. |
+| 15 · Testing and security | Expanded fixtures for spatial leakage, observation codes, support contracts, paired uncertainty, calibration separation and exposure area. Ran Ruff, dependency consistency, dependency audit and a release secret scan. |
+| 16 · Research documentation | Recorded source qualifications, paired and matched results, failed nested validation, reproducibility instructions, and the manuscript outline. |
+| 17 · Release review | Performed a clean local replay, tested rendered workspaces and exports in Edge, and inspected the three-page PDF. Hosted CI and Docker execution remain unverified. |
 
-## Data, geography and methodology
+## Key findings
 
-The Dadu–Manchar bounding box spans 67.45–68.40° E and 26.25–27.15° N in Sindh. Processed scope is 9,427.3 km². GFM supplies 20 m archive observations on 30 August and 6 September 2022. Four GLO-30 tiles supply terrain. Monthly CHIRPS v2 supplies a 1991–2020 monsoon normal. ESA WorldCover 2021 v200 and WorldPop Global2 R2025A provide retrospective exposure layers, with WFP/OCHA COD-AB for district summaries. CEMS and DEM products use provider terms, CHIRPS is public-domain, WorldCover and WorldPop use CC BY 4.0, and COD-AB catalogue terms specify CC BY 3.0 IGO. Exact versions, attribution, bounds and hashes are in the [source catalogue](DATA_SOURCES.md) and [pinned manifest](configs/sources.json).
+- v1's **+0.0199** logistic AP advantage over the heuristic was inconclusive (paired spatial interval **−0.0243 to +0.1912**).
+- The 11 September 2022 acquisition shares **4,160.5 km²** of reliable land with August 30. Within it, **373.8 km²** was persistently mapped, **143.2 km²** was newly mapped and **123.1 km²** was no longer mapped.
+- On the independent same-version **2024** holdout, the terrain heuristic scored **0.241 AP**, against **0.088** for logistic regression and **0.058** for prevalence. On common eligible cells, logistic AP fell by **0.307**. The prevalence-adjusted lift interval crossed zero.
+- The independent 2025 Dadu comparison is exploratory because GFM processing changed. The Larkana terrain-only methods underperformed prevalence. Feature-distance abstention did not improve 2024 balanced error.
+- Original August exposure remains **80,390 modelled residents** and **417.1 km² mapped cropland**. Later event figures are fixed-inventory scenarios with explicit period mismatches.
 
-A modular Python CLI separates acquisition, preprocessing, spatial evaluation, exposure and reporting. It uses typed geospatial formats and a tractable local runtime. The Streamlit app uses these outputs without running hydrology, acquisition or training. The [architecture](ARCHITECTURE.md) explains the stages. The [methodology](METHODOLOGY.md) covers classification, spatial resampling, feature availability, population allocation and withholding.
+## Verification and reproducibility
 
-## Scientific results
+**36 tests passed.** Edge verified ten workspaces, eight download actions in five formats, and a 390 px viewport, with no browser errors or unexpected failed requests recorded. The three-page PDF was rendered and visually checked. Ruff and dependency consistency passed. Package auditing reported no known vulnerabilities across 76 packages. The source scan found no credentials after review of recorded hashes and experiment IDs. See the [machine-readable release evidence](research/RELEASE_EVIDENCE.json).
 
-- The strict August observation has 4,409.1 km² of reliable observed land and 539.8 km² of mapped inundation. This footprint overlaps about 80,390 modelled residents and 417.1 km² of mapped cropland. The population district sum reconciled with the direct whole-area calculation.
-- Logistic regression with terrain and climatological rainfall achieved holdout AP 0.4129. Prevalence achieved 0.2131 and the terrain heuristic 0.3930. Random Forest and histogram gradient boosting with rainfall achieved 0.3178 and 0.2887 respectively.
-- The selected model's paired block interval for AP improvement over prevalence was about 0.056 to 0.338. Its advantage over the terrain heuristic is a point comparison. Calibrated Brier skill was 0.1301 with an interval crossing zero. Recall at the fixed 0.5 score convention was 0.103.
-- The selected September archive slice had no reliable observed land within the pilot. The system withheld comparison and September exposure. Single-event reference agreement does not establish independent-event transfer.
+The [reproduction package](research/REPRODUCIBILITY_V2.md) provides the exact environment lock, commands, frozen protocol, dataset manifests and artifact locations. The clean replay uses old verified bytes via hard links and matched 15 atlas outputs, four benchmark outputs, and one exposure output by hash. A fresh remote redownload of every asset was outside the replay.
 
-See the [case study](CASE_STUDY.md), [benchmark table](BENCHMARKS.md), [model card](MODEL_CARD.md), and [screenshot gallery](docs/SCREENSHOTS.md).
+Comparable stages use one numerical worker. The six-acquisition atlas took about **36 seconds** in the cold run and **0.24 seconds** for a valid-cache check, excluding interpreter startup. Peak sampled working set was about **748 MiB** for the atlas. v2 transfer took about **51 seconds** in the final working run. Four-scenario exposure took about **96 seconds** in the cold run. A fresh browser context on the running server reached the initial verified plot in 7.1 seconds. Median single fit time was 36 ms over 14,319 training rows, and median prediction time was 1.77 ms over 6,968 holdout rows across seven repeated calls. Pinned data occupy approximately 224 MiB; the local workspace with environments and caches occupies approximately 2.5 GiB. Scope changed since v1, so these timings are not controlled comparisons with v1.
 
-## Verification and fixes
+[Scientific review](research/CRITICAL_REVIEW.md) · [Dataset qualification](research/DATASET_QUALIFICATION.md) · [Final benchmark](research/BENCHMARKS_V2.md) · [v1–v2 comparison](research/COMPARISON_V1_V2.md) · [Multi-event and external validation](research/MULTI_EVENT_VALIDATION.md)
 
-- The final automated suite passed all 20 tests and covers the registry, timestamps, grid, masks, spatial holdout, evaluation, withholding, population conservation, artifact integrity, PDF metadata and application startup.
-- The clean replay reused 17 acquired checksum-verified sources via NTFS hard links, rebuilt 10 processed artifacts with identical hashes, reproduced all 10 benchmark records and four exposure CSV hashes, and generated the PDF and identical map figure. A fresh download of every remote asset was outside this replay.
-- Edge 158 rendered all eight workspaces. Browser checks switched dates and districts, loaded charts and refusals, downloaded five export formats, and checked a 390 px viewport. There were no browser errors or unexpected failed requests recorded.
-- Ruff and both environment dependency checks passed. The dependency audit checked 76 packages, with no known advisories reported. See [security verification](SECURITY.md).
-- The separate [internal critical review](docs/CRITICAL_REVIEW.md) identified catalogue coverage and seasonal-water issues, stale-output weaknesses, and near-zero residue for empty district masks. Corrections and regression coverage are documented in [failure analysis](FAILURE_ANALYSIS.md).
+[Updated model card](MODEL_CARD.md) · [Architecture](ARCHITECTURE.md) · [Failure analysis](FAILURE_ANALYSIS.md) · [Security](SECURITY.md) · [Limitations](LIMITATIONS.md)
 
-## Resources and reproduction
+## Deliverables
 
-Representative final local measurements were roughly 22 seconds for preparation, 94 seconds for benchmarking, 18 seconds for exposure and 2 seconds for the report. The largest sampled working set was **667 MiB** during preprocessing. Clean replay benchmark time was 88 seconds. Acquisition is network-dependent. Raw assets occupy about **196 MiB** and processed outputs about **12.4 MiB**. The checkout including the isolated environments, wheel cache and retained evidence is approximately **2.4 GiB**, within the 15 GiB cap. Replay hard links reuse physical source bytes.
+- [Screenshot gallery](docs/SCREENSHOTS_V2.md)
+- [Manuscript outline and abstract](research/MANUSCRIPT_V2.md)
+- [CV, LinkedIn and GitHub copy](docs/PORTFOLIO.md)
+- [Interview preparation](docs/INTERVIEW.md)
+- [Local release assessment](research/RELEASE_REVIEW.md)
 
-```powershell
-. ./scripts-env.ps1
-& .venv/Scripts/python.exe -m pip install --only-binary=:all: -r requirements-lock.txt
-foreach ($Stage in 'acquire','prepare','benchmark','expose','report') {
-  & .venv/Scripts/python.exe -m climateshield $Stage
-  if ($LASTEXITCODE -ne 0) { break }
-}
-& .venv/Scripts/python.exe -m pytest --basetemp=.local/pytest -q
-```
-
-To start a new session from the repository root when the port is free:
-
-```powershell
-. ./scripts-env.ps1
-& .venv/Scripts/python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8503 --browser.gatherUsageStats false
-```
-
-## Remaining limitations and next research
-
-The observed source cannot establish full August coverage, September change, event transfer, damage, or operational skill. Model calibration and exposure estimates are conditional on the historical reference and source assumptions. Public source hosts may interrupt transfers, and the clean replay verified cached content. CI and Docker definitions are prepared. Hosted CI and a container build have not been executed.
-
-The next research priority is an independently labelled event and a comparable overlapping reference over a wider geographic test area. Assess whether the simple terrain baseline remains competitive and whether numeric probabilities pass external calibration requirements. The [manuscript outline](research.md) explains why current evidence supports an engineering case study.
-
-## Portfolio deliverables
-
-- [CV bullets, LinkedIn draft, GitHub description and topics](docs/PORTFOLIO.md)
-- [Research abstract and manuscript outline](research.md)
-- [Technical interview preparation](docs/INTERVIEW.md)
-- [Release file scope](docs/RELEASE_FILES.md)
+The improved PDF and additional export files are available in the local Reports and exports workspace.

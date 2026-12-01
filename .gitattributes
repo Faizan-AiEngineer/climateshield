@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+# Preserve recorded source and evidence byte layouts.
+configs/acquisitions-v2.json text eol=crlf
+research/baseline/*.json -text whitespace=cr-at-eol
+research/PROTOCOL_V2.md whitespace=-blank-at-eof

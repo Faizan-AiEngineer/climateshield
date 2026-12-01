@@ -1,10 +1,10 @@
-# Limitations
+# v2 limitations
 
-- Reference labels come from a 2024 reprocessed GFM archive covering one 2022 flood episode. Commission and omission error can vary across terrain, urban areas and vegetated floodplains.
-- The 6 September product has no validated observed land inside the pilot. The application shows the coverage gap and withholds change and September exposure estimates.
-- Geographic validation holds out one contiguous region, with relatively few spatial blocks. Event and province transfer, return-period inference, flood duration and climate projections require independent evidence. The climatic normal is a spatial covariate and can encode location.
-- A model can rank agreement with mapped inundation while poorly estimating the corresponding event rate. The current project withholds numeric flood probabilities.
-- GLO-30 records the surface, including structures and vegetation. Features quantify terrain shape without representing levees, release schedules, soils, streamflow or drainage operations.
-- Population is modelled from spatial covariates, and within-cell allocation is approximate. Agricultural exposure refers to mapped 2021 land cover. Neither capture displacement, damage or crop value.
-- Cropland area depends on the WorldCover class assignment and the footprint boundaries. Fine-grid resampling of rainfall does not create finer weather information.
-- Source host availability and catalogue signatures can change. The pinned manifest detects changed bytes and requires documented revalidation.
+- Geographic and event evaluation compare against SAR reference labels, which have retrieval and support errors. There is no independent field or optical truth evaluation.
+- The 2024 Dadu same-version observation is the primary independent-event test. The 2025 observations are from one further episode under changed GFM processing. Larkana has terrain-only predictors and no qualified inventory exposure.
+- Absolute average precision changes with outcome prevalence. The matched-cell analysis explicitly reports prevalence and lift, and block uncertainty remains broad on some comparisons.
+- A nested spatial training diagnostic was withheld because a purged fold lacked both classes. Numeric flood probabilities remain withheld. Selective prediction did not improve balanced error on the primary external test.
+- The 6 September 2022 acquisition remains unavailable for comparison. The alternate on 11 September is a separate acquisition and comparison covers only common observed land.
+- Fixed 2022 population and 2021 land cover are historical inventory assumptions. Later overlap estimates are sensitivity scenarios. They cannot establish actual damage, individual presence, displacement or fatalities.
+- Local elevation residuals do not implement flow, hydrodynamics, HAND or drainage physics. Infrastructure sources are unqualified for historical exposure.
+- Provider transport can be slow or interrupted. Cache and resume logic preserves pinned bytes. Local verification covers Windows and Edge. Hosted CI and Docker remain unverified.

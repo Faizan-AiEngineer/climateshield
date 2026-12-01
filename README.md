@@ -1,29 +1,25 @@
-# ClimateShield AI
+# ClimateShield AI v2.0.0
 
-ClimateShield AI is a local, reproducible research platform for the 2022 floods around Dadu and Manchar Lake, Sindh. It combines satellite-observed flood extent with population and land-cover estimates, evaluates susceptibility rankings on separated spatial blocks, and explains when the evidence cannot support an output.
+ClimateShield AI examines historical inundation in Sindh, Pakistan. The reproducible pipeline qualifies satellite observations, measures fixed-inventory overlap, and tests how models transfer across geography and separate flood episodes. The Streamlit app reads verified local artifacts.
 
-- The historical workspace maps the flood fraction among reliably observed land. It preserves masks for reference water, exclusion, advisory flags and unobserved locations.
-- The exposure workspaces overlay the strict flood footprint with WorldPop and WorldCover. District estimates describe the part of each district inside observable pilot coverage.
-- The model laboratory compares five methods under a frozen protocol. It displays calibration diagnostics and withholds numeric flood probabilities.
-- The application serves precomputed artifacts. It runs locally and supports PDF, CSV, JSON, GeoJSON and GeoTIFF downloads.
+- **Historical atlas.** Six acquisitions in two regions, coverage and exclusion maps, and a 2022 comparison on common observed land.
+- **Transfer and reliability.** A frozen 2022 geographic retest, a same-version 2024 independent episode, and exploratory 2025 tests. The stronger 2024 terrain heuristic is an important result. Numeric flood probabilities are withheld.
+- **Exposure.** Population and cropland overlap with strict and advisory-inclusive masks, district reconciliation, and explicit inventory vintages.
+- **Reports.** Three-page research case study, analytical data exports, and original v1 evidence.
 
-See the [case study](CASE_STUDY.md), [benchmark](BENCHMARKS.md), [sources](DATA_SOURCES.md), and [screenshot gallery](docs/SCREENSHOTS.md). This is a historical engineering case study. Emergency decisions require authoritative guidance.
+[Handover](HANDOVER.md) · [Scientific review](research/CRITICAL_REVIEW.md) · [Dataset qualification](research/DATASET_QUALIFICATION.md) · [Transfer validation](research/MULTI_EVENT_VALIDATION.md) · [Reproduction package](research/REPRODUCIBILITY_V2.md) · [Screenshots](docs/SCREENSHOTS_V2.md)
 
 ## Run locally
 
-Windows PowerShell with Python 3.13 and Git. Run from the repository root.
+Use Python 3.13 and the [pinned dependency lock](requirements-lock.txt). Rebuild verified v1 inputs if absent, then run the v2 stages from the repository root.
 
 ```powershell
 . ./scripts-env.ps1
-python -m venv .venv
-& .venv/Scripts/python.exe -m pip install --only-binary=:all: -r requirements-lock.txt
-foreach ($Stage in 'acquire','prepare','benchmark','expose','report') {
+foreach ($Stage in 'v2-acquire','v2-atlas','v2-benchmark','v2-exposure','v2-report') {
   & .venv/Scripts/python.exe -m climateshield $Stage
   if ($LASTEXITCODE -ne 0) { break }
 }
-& .venv/Scripts/python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8503 --browser.gatherUsageStats false
+& .venv/Scripts/python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8504 --browser.gatherUsageStats false
 ```
 
-Open [localhost on port 8503](http://127.0.0.1:8503). The `acquire` stage uses free public endpoints with pinned checksums. See [reproduction details](REPRODUCIBILITY.md) for network recovery, versioned artifacts and data terms.
-
-Code is MIT-licensed. Provider terms cover data and derived materials independently of the code licence.
+Open [localhost on port 8504](http://127.0.0.1:8504). The code is MIT-licensed. Provider terms cover the input data and derived material. The research application has no operational forecasting workflow.

@@ -10,3 +10,11 @@
 | Raster size guard initially rejected the Equi7 source window | Recalculated the required valid source footprint. The explicit 40 million native pixel ceiling accepts this pilot and remains covered by bounded tiled processing for land cover. |
 
 See [PROGRESS.md](PROGRESS.md) and the local runtime and benchmark logs for actual outcomes and failures.
+
+## v2 failures and remaining evidence limits
+
+- Paired block resampling of the archived v1 scores found the point advantage over terrain statistically inconclusive. v2 retains the negative transfer result when the heuristic is stronger.
+- Some provider requests closed early. Retried byte ranges, exact ETags and complete SHA-256 checks recovered downloaded assets. Two independently identical reference-water tiles were reused. The v2 acquisition code also fetched and checked a fresh 177,392-byte advisory asset.
+- A purged training fold lacked both classes. Nested development validation was withheld, with no optimistic random-split fallback.
+- Browser QA found a duplicated title argument after adding new navigation. The Reports route was corrected, covered by an AppTest regression and rechecked in Edge.
+- The 2025 processing version changes. Cross-product label agreement and historical infrastructure estimates remain unsupported by qualified common coverage. See [multi-event evaluation](research/MULTI_EVENT_VALIDATION.md).

@@ -1,0 +1,45 @@
+{
+  "selected": "47ff8e690ec2",
+  "reference": "95821d467d10",
+  "data_fingerprint": "bd9fa70f7b64f73f48ef3e289dfebb60cd6f6e8685aa7c76ced58bce5d365caa",
+  "blocks": {
+    "10000": {
+      "delta": 0.01991542327002571,
+      "blocks": 14,
+      "blocks_by_class": [
+        14,
+        13
+      ],
+      "status": "Supported",
+      "interval": [
+        -0.03609831374291699,
+        0.12394625616761469
+      ],
+      "valid_draws": 999
+    },
+    "20000": {
+      "delta": 0.01991542327002571,
+      "blocks": 10,
+      "blocks_by_class": [
+        10,
+        10
+      ],
+      "status": "Supported",
+      "interval": [
+        -0.024348807285138198,
+        0.19121687927715714
+      ],
+      "valid_draws": 999
+    },
+    "30000": {
+      "delta": 0.01991542327002571,
+      "blocks": 4,
+      "blocks_by_class": [
+        4,
+        4
+      ],
+      "status": "Insufficient evidence",
+      "reason": "Too few class-bearing blocks"
+    }
+  }
+}

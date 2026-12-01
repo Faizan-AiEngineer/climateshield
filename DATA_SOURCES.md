@@ -14,3 +14,7 @@ The [pinned source manifest](configs/sources.json) records each asset, original 
 Elevation processing used Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
 HydroRIVERS retrieval failed on the tested public links. IMERG, ERA5-Land, raw Sentinel archives, UNOSAT vectors and OSM were feasible candidates with differing eligibility, but are outside the final analytical inputs. The official PDNA supplies case context only.
+
+## v2 additions
+
+The original 17 sources are unchanged. The [v2 pinned manifest](configs/acquisitions-v2.json) adds 16 asset references in four GFM bundles. See [qualification, dates, region bounds and licence terms](research/DATASET_QUALIFICATION.md).

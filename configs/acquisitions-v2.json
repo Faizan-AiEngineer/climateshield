@@ -1,0 +1,170 @@
+{
+  "dadu-sep22": {
+    "item_id": "ENSEMBLE_FLOOD_20220911T012551_VV_AS020M_E015N027T3",
+    "date": "2022-09-11",
+    "timestamp": "2022-09-11T01:25:51Z",
+    "version": "GFM v3.1.0",
+    "source": "Copernicus EMS Global Flood Monitoring / EODC",
+    "terms": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+    "nominal_resolution_m": 20,
+    "platform": "Sentinel-1 (C-band SAR)",
+    "event": "indus-2022",
+    "region": "dadu",
+    "assets": {
+      "advisory_flags": {
+        "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/AS020M/2022/09/11/ADVFLAG_20220911T012551_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-sep22_advisory_flags.tif",
+        "etag": "\"66574de4-2b4f0\"",
+        "bytes": 177392,
+        "sha256": "f0328c20710c0295b1b6e55828efe296c989b71de88ddbea28c91f095422cc8f"
+      },
+      "exclusion_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/AS020M/2022/09/11/EXCLUSION_LAYER_20220911T012551_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-sep22_exclusion_mask.tif",
+        "etag": "\"66574de4-201f6f\"",
+        "bytes": 2105199,
+        "sha256": "0d779eef2f9ffec4a70f05a3dc5707a721f9db52917d322b15095d769cfbdc25"
+      },
+      "reference_water_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N027T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170903T134323_20210930T134418_MONTH-_E015N027T3_AS020M_V04.tif",
+        "file": "dadu-sep22_reference_water_mask.tif",
+        "etag": "\"65672d22-4b1c23\"",
+        "bytes": 4922403,
+        "sha256": "e84fefcd4240e262fdcb008ec8113cd5aa74dc195feed85ea28479685d7ff045"
+      },
+      "ensemble_flood_extent": {
+        "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/AS020M/2022/09/11/ENSEMBLE_FLOOD_20220911T012551_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-sep22_ensemble_flood_extent.tif",
+        "etag": "\"66574de4-e6c6f\"",
+        "bytes": 945263,
+        "sha256": "2c634439b39645c10921d5b624a015617b82d71b35dc74fd7a6edfe66b5545df"
+      }
+    }
+  },
+  "dadu-aug24": {
+    "item_id": "ENSEMBLE_FLOOD_20240831T012551_VV_AS020M_E015N027T3",
+    "date": "2024-08-31",
+    "timestamp": "2024-08-31T01:25:51Z",
+    "version": "GFM v3.1.0",
+    "source": "Copernicus EMS Global Flood Monitoring / EODC",
+    "terms": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+    "nominal_resolution_m": 20,
+    "platform": "Sentinel-1 (C-band SAR)",
+    "event": "sindh-2024",
+    "region": "dadu",
+    "assets": {
+      "advisory_flags": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2024/08/31/ADVFLAG_20240831T012551__VV_D078_E015N027T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "file": "dadu-aug24_advisory_flags.tif",
+        "etag": "\"66d2caa3-db25f\"",
+        "bytes": 897631,
+        "sha256": "932ffe2f3ae1a2612d9a03bd36d82308f64c071d26cc95bf6744205a93d79aa9"
+      },
+      "exclusion_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2024/08/31/ENSEMBLE_EXCLAYER_20240831T012551_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-aug24_exclusion_mask.tif",
+        "etag": "\"66d2caac-1d6788\"",
+        "bytes": 1927048,
+        "sha256": "774b3a494a414769381f3ea6a5fcc9e13568120c62018c4f799bfa9487ac15ee"
+      },
+      "reference_water_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N027T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170803T011726_20210830T011817_MONTH-_E015N027T3_AS020M_V04.tif",
+        "file": "dadu-aug24_reference_water_mask.tif",
+        "etag": "\"65672d1f-4bdfe8\"",
+        "bytes": 4972520,
+        "sha256": "29acff9197f402e324bd728124941840bad49adf27e072c676db85a781add014"
+      },
+      "ensemble_flood_extent": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AS020M/2024/08/31/ENSEMBLE_FLOOD_20240831T012551_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-aug24_ensemble_flood_extent.tif",
+        "etag": "\"66d2cad0-8d59b\"",
+        "bytes": 578971,
+        "sha256": "df0da43197b49c6a69970598e38924f19700cfe1115f1fe352a48f333311ad3c"
+      }
+    }
+  },
+  "dadu-sep25": {
+    "item_id": "ENSEMBLE_FLOOD_20250907T012543_VV_AS020M_E015N027T3",
+    "date": "2025-09-07",
+    "timestamp": "2025-09-07T01:25:43Z",
+    "version": "v4.0.0",
+    "source": "Copernicus EMS Global Flood Monitoring / EODC",
+    "terms": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+    "nominal_resolution_m": 20,
+    "platform": "Sentinel-1 (C-band SAR)",
+    "event": "indus-2025",
+    "region": "dadu",
+    "assets": {
+      "advisory_flags": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2025/09/07/ADVFLAG_20250907T012543__VV_D078_E015N027T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "file": "dadu-sep25_advisory_flags.tif",
+        "etag": "\"68bd1d02-db54e\"",
+        "bytes": 898382,
+        "sha256": "3dd83e5d03e1b19330a30def69b707d0e247389eedc5a0115cef337126148495"
+      },
+      "exclusion_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2025/09/07/ENSEMBLE_EXCLAYER_20250907T012543_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-sep25_exclusion_mask.tif",
+        "etag": "\"68bd1f15-201a55\"",
+        "bytes": 2103893,
+        "sha256": "4b596d79413e7da3cbee387febdcbd4516fd169387a94d8264b0a768a3b34c11"
+      },
+      "reference_water_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N027T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170903T134323_20210930T134418_MONTH-_E015N027T3_AS020M_V04.tif",
+        "file": "dadu-sep25_reference_water_mask.tif",
+        "etag": "\"65672d22-4b1c23\"",
+        "bytes": 4922403,
+        "sha256": "e84fefcd4240e262fdcb008ec8113cd5aa74dc195feed85ea28479685d7ff045"
+      },
+      "ensemble_flood_extent": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AS020M/2025/09/07/ENSEMBLE_FLOOD_20250907T012543_VV_AS020M_E015N027T3.tif",
+        "file": "dadu-sep25_ensemble_flood_extent.tif",
+        "etag": "\"68bd1f1a-6325e\"",
+        "bytes": 406110,
+        "sha256": "ac4580ee3e51b103f1c36437389a0440c17403942fa42686142adb9562a23952"
+      }
+    }
+  },
+  "larkana-sep25": {
+    "item_id": "ENSEMBLE_FLOOD_20250907T012543_VV_AS020M_E015N030T3",
+    "date": "2025-09-07",
+    "timestamp": "2025-09-07T01:25:43Z",
+    "version": "v4.0.0",
+    "source": "Copernicus EMS Global Flood Monitoring / EODC",
+    "terms": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+    "nominal_resolution_m": 20,
+    "platform": "Sentinel-1 (C-band SAR)",
+    "event": "indus-2025",
+    "region": "larkana",
+    "assets": {
+      "advisory_flags": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2025/09/07/ADVFLAG_20250907T012543__VV_D078_E015N030T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "file": "larkana-sep25_advisory_flags.tif",
+        "etag": "\"68bd1cd9-dc943\"",
+        "bytes": 903491,
+        "sha256": "fa1cb6df7e88a31408a569bb50fde28f47cbba751f84949df9aa0fccb2f48f22"
+      },
+      "exclusion_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2025/09/07/ENSEMBLE_EXCLAYER_20250907T012543_VV_AS020M_E015N030T3.tif",
+        "file": "larkana-sep25_exclusion_mask.tif",
+        "etag": "\"68bd1f12-23c6be\"",
+        "bytes": 2344638,
+        "sha256": "1f6c644db4477c321d4d2cccd83dd07cec609bea7ee21f9933e5fe87a936979b"
+      },
+      "reference_water_mask": {
+        "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N030T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170903T134352_20210930T134508_MONTH-_E015N030T3_AS020M_V04.tif",
+        "file": "larkana-sep25_reference_water_mask.tif",
+        "etag": "\"65672f4e-328a46\"",
+        "bytes": 3312198,
+        "sha256": "5273e5fa6c88ec2fbfbb017b9ba5958a7d3b0778d17539322567effb1a7969e5"
+      },
+      "ensemble_flood_extent": {
+        "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AS020M/2025/09/07/ENSEMBLE_FLOOD_20250907T012543_VV_AS020M_E015N030T3.tif",
+        "file": "larkana-sep25_ensemble_flood_extent.tif",
+        "etag": "\"68bd1f19-435c6\"",
+        "bytes": 275910,
+        "sha256": "0546eda12df94b01fa689a5ca2122456771a485c7a25b0aae4bf982ce228519d"
+      }
+    }
+  }
+}

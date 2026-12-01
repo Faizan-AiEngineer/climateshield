@@ -1,0 +1,85 @@
+{
+  "generated_utc": "2026-12-01T10:25:45.030310+00:00",
+  "pytest_passed": 36,
+  "browser": {
+    "browser": "158.0.4370.45",
+    "generated": "2026-12-01T10:18:46.860Z",
+    "url": "http://127.0.0.1:8504",
+    "initialRenderMs": 7129,
+    "events": [
+      "Rendered Overview",
+      "Rendered Flood observations",
+      "Switched time, district, layer and shared-coverage comparison",
+      "Rendered Exposure",
+      "Filtered exposure to Dadu",
+      "Rendered Scenario sensitivity",
+      "Rendered Rainfall climatology",
+      "Rendered Model laboratory",
+      "Checked reliability plot and probability refusal",
+      "Rendered Data lineage",
+      "Rendered Reports and exports",
+      "Downloaded both PDFs, CSV, GeoJSON, GeoTIFF and JSON",
+      "Rendered Historical flood atlas",
+      "Atlas switched date and geography and rendered overlap and inventory refusal",
+      "Rendered Transfer and reliability",
+      "Switched from geographic holdout to 2024 independent episode and verified diagnostics",
+      "390 px mobile overview without page-level horizontal overflow"
+    ],
+    "browserErrors": [],
+    "failures": []
+  },
+  "clean_replay": {
+    "artifact_outputs_equal": {
+      "atlas": 15,
+      "benchmark": 4,
+      "exposure": 1
+    },
+    "report_created": true,
+    "scope": "Clean pinned Windows Python environment with shared checksum-verified source bytes; no network redownload."
+  },
+  "performance": {
+    "single_fit_median_s": 0.0359628000005614,
+    "predict_median_s": 0.0017741999981808476,
+    "fit_rows": 14319,
+    "prediction_rows": 6968,
+    "repeats": 7,
+    "raw_bytes": 235092876,
+    "workspace_bytes": 2683869771,
+    "artifacts_v2_bytes": 18486737
+  },
+  "files": {
+    "artifacts/v2/atlas/atlas.json": "f5b1d37c9abf168eb62f77ed26ae4865615df39b949387c1f68f1557dcbf0639",
+    "artifacts/v2/benchmark/benchmark.json": "7608e69be352e277feebac757e5004753b7e76c936092ecce6bc2607ea9a2163",
+    "artifacts/v2/exposure/exposure.json": "f8d121405afa67a4e5ee699a73f4e09bef6c6ff3bd46c3dd58bfbc4f15b4263b",
+    "artifacts/v2/clean-replay.json": "3b3a497a6cc038087560e6c93603424cf2154d6d73fd14ce2a0f360e7db7bc7c",
+    "artifacts/v2/browser-check.json": "32d114defeaead17421b57a5056b45b306d73ba4acd3192e63e4aefdb0acc1b7",
+    "artifacts/v2/security/dependencies.json": "2853b4da9a8cd09d17332d8b37111318fb4002926b53dac93486fcb0a533c8a1",
+    "output/pdf/climateshield-v2-research.pdf": "da6781cb50a93eb3408a5f274983091e5ed995329697507b8fceded60be321c0",
+    "artifacts/v2/security/secrets.json": "6be33e5971730d6fa7f2589b9d352bef68448412bdb52fb585ac4a4a45edbb63"
+  },
+  "screenshots": {
+    "01-overview.png": "97ecf0f3bf995f463eb2017e03f0c67aaee3135769cfab975d9c5137ea96e5f5",
+    "02-observations.png": "52e4a629761d61dbc268094a114ec74258894bb526503cd790acb4eef3b11f78",
+    "03-exposure.png": "5b64e5bf5aea92af9c82816f2c5d61317d2812328daf7cf1e05334d2d9a47381",
+    "04-sensitivity.png": "85aa390012c0ef5d20111fc2306a724b29c13c45198dc42accfe64d44aad90b8",
+    "05-rainfall.png": "bf96b8dbfc13e10f125d17fbcffaa24f2dd20e3b1daef2b40cdf7a530db11064",
+    "06-laboratory.png": "cc4a794579838dcb3fa4e1738fe52f0509f5f47417a5dfda9d9ecc1392c3c6cd",
+    "07-lineage.png": "5baf802690e26af2cba0a8f2033af967bfb07a9656dab421b80606cab3332786",
+    "08-exports.png": "30a65c9bca44d59c44b9eacd76cfd568ad1e8b6f46d7721b834e15a72a91b550",
+    "09-september-refusal.png": "f4c997beb18742b3368197dcf100f2c8632d79efdd7cad2368bfd3329b1a87d9",
+    "10-reliability.png": "36f56ab811b7e64ed87c2a55d3ed0aeb91ced97ac87246f9bf2e66cd6cfa471c",
+    "11-mobile.png": "9520b77781fd0de539efb7f1b09ac7b9290975a5cdf6902ef51cce5e6e9c3fbc",
+    "12-atlas.png": "66a732706f4a8e03224576d05e10c03b02662ba455ca4574780d2a455afc259a",
+    "13-transfer.png": "d67c7233b3068b597abc8370683ac296329a822a658704838fa4ac305f71ff73",
+    "14-common-land.png": "4119263b31fd55c777c99ce24d5cb5a1b85af4ab6b198abe83e0052ebbf0b2cd",
+    "15-larkana.png": "efa572e3cf8b17812bfdc32dd9018eb71d04de89577f033e10e9c4c129cb7261",
+    "16-transfer-calibration.png": "6e2022cbb102e5d89c3c0e6b86dc7a3fc68f722e4243b3328ffdf15c7691ae69",
+    "17-independent.png": "5a0b27c70ce7dd8940f2ca376b2b49e79b6edeaa19815cad7a9cb73b516e270b"
+  },
+  "security": {
+    "audited_packages": 76,
+    "reported_known_vulnerabilities": 0,
+    "reviewed_integrity_detectors": 52,
+    "reported_credentials": 0
+  }
+}

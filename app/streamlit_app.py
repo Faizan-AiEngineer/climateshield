@@ -14,6 +14,7 @@ from presentation import (
     map_figure,
     theme,
 )
+from v2_workspaces import atlas_workspace, transfer_workspace, v2_downloads
 
 from climateshield.registry import checked_output
 
@@ -29,6 +30,8 @@ PAGES = (
     "Rainfall climatology",
     "Model laboratory",
     "Data lineage",
+    "Historical flood atlas",
+    "Transfer and reliability",
     "Reports and exports",
 )
 
@@ -82,7 +85,7 @@ with st.sidebar:
     )
     page = st.radio("Workspace", PAGES, label_visibility="collapsed")
     st.divider()
-    st.caption("Sindh, Pakistan · Historical research")
+    st.caption("Sindh, Pakistan · Historical research · v2")
 
 
 try:
@@ -422,6 +425,12 @@ elif page == "Model laboratory":
             else:
                 st.warning(benchmark.get("refusal", "Relative scores are withheld."))
 
+elif page == "Historical flood atlas":
+    atlas_workspace(ROOT, geometries)
+
+elif page == "Transfer and reliability":
+    transfer_workspace(ROOT)
+
 elif page == "Data lineage":
     section("Data lineage", "Source versions, acquisition timestamps, licences and quality checks.")
     index = get_json(ROOT / "data" / "raw" / "registry.json")
@@ -442,6 +451,7 @@ else:
         "Reports and exports",
         "Download the validated case study, analysis summaries and spatial layers.",
     )
+    v2_downloads(ROOT)
     files = [
         (DATA / "districts.geojson", "District boundaries (GeoJSON)", "application/geo+json"),
         (DATA / f"observation_{primary}.tif", "30 August observation (GeoTIFF)", "image/tiff"),

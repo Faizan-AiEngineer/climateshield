@@ -14,3 +14,7 @@ Verified on 1 December 2026 in the isolated Python 3.13 Windows environment.
 Evidence is preserved locally in `artifacts/dependency-audit.json`, `artifacts/secret-scan.json`, and `artifacts/browser-check.json`. The dependency scan assesses package advisories available to the audit service when run. It does not cover the Windows host, unmanaged binaries, or future advisories.
 
 The app reads local validated artifacts. It accepts no file uploads and invokes no trainer. Acquisition accepts manifest-scoped HTTPS and applies file signatures, exact length and byte limits, checksum verification and atomic replacement. ZIP access reads a bounded member without extraction. Publishable source records omit transient signed URLs. If a security defect is found, share a minimal reproduction privately with the repository maintainer. Keep credentials and personal data out of the report.
+
+## v2 audit
+
+See [v2 security scope and actual checks](research/SECURITY_V2.md). Both Python environments and the new EODC byte-range acquisition are checked locally.
