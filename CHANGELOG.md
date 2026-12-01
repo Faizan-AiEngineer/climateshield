@@ -1,8 +1,12 @@
 # Changelog
 
+## 2.0.3
+
+- Replaced the population exposure capture with the rendered district table and attribution. This is the first published GitHub release.
+
 ## 2.0.2
 
-- Fixed YAML parsing of the pinned dependency installation step in GitHub Actions. This is the first published GitHub release.
+- Fixed YAML parsing of the pinned dependency installation step in GitHub Actions.
 
 ## 2.0.1
 
