@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Introduced the shared dashboard design, grouped sidebar and directly addressable workspaces.
+- Added high-resolution observation previews with optional verified WorldCover context, a common-land comparison and fixed-inventory summaries.
+- Added cross-event model comparison and linked calibration and selective-prediction charts. Analytical inputs, methods, scores and withholding rules are unchanged.
+
 ## 2.0.3
 
 - Replaced the population exposure capture with the rendered district table and attribution. This is the first published GitHub release.

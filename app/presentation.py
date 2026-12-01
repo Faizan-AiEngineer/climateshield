@@ -14,33 +14,13 @@ from rasterio.features import rasterize
 from shapely import transform as reproject_geom
 from shapely.geometry import mapping, shape
 
-INK = "#193934"
-TEAL = "#197b70"
+INK = "#163731"
+TEAL = "#0d7765"
 MUTED = "#5b7470"
 BG = "#f0f6f3"
 OUTLINE = "#4b6962"
 FLOOD_SCALE = [[0, "#e8f0e4"], [0.18, "#adcebb"], [0.5, "#4eab9a"], [1, "#06544c"]]
 COVERAGE_SCALE = [[0, "#e4e9e9"], [0.45, "#aac1b5"], [1, "#416c5c"]]
-
-STYLE = """
-<style>
-[data-testid="stAppViewContainer"] { background:#f5f8f5; }
-[data-testid="stHeader"] {background:#f5f8f5;}
-[data-testid="stAppDeployButton"] {display:none;}
-[data-testid="stMainBlockContainer"] { max-width:1430px; padding-top:2rem; padding-bottom:3rem; }
-[data-testid="stSidebar"] { background:#e8f2ec; border-right:1px solid #d4e2da; }
-[data-testid="stSidebar"] label { color:#23453d; }
-[data-testid="stMetric"] { padding:0.85rem 1rem; color:#193934; min-height:6.6rem; }
-[data-testid="stMetricLabel"] { color:#405d54; font-size:.85rem; }
-[data-testid="stMetricValue"] { color:#183d34; font-size:1.7rem; }
-[data-testid="stSidebarContent"] [role="radiogroup"] { gap:.4rem; }
-.brand-name { color:#193934; font-size:1.4rem; font-weight:750; letter-spacing:-.035em; margin:.55rem 0 .2rem; }
-.brand-detail { color:#456357; font-size:.81rem; margin-bottom:1rem; line-height:1.4; }
-@media (max-width:720px) {
-  [data-testid="stMainBlockContainer"] { padding:1rem .8rem 2rem; }
-}
-</style>
-"""
 
 
 def get_json(path: Path):
@@ -52,7 +32,7 @@ def theme(figure, height=420, showlegend=False):
         template="plotly_white",
         height=height,
         margin=dict(l=8, r=10, t=15, b=12),
-        font=dict(family="Arial, sans-serif", color=INK, size=12),
+        font=dict(family="Segoe UI, Arial, sans-serif", color=INK, size=12),
         showlegend=showlegend,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor=BG,

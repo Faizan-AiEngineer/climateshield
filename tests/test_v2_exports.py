@@ -12,8 +12,10 @@ def test_reports_workspace_renders_after_v2_navigation_upgrade(monkeypatch):
     if not (ROOT / "data/processed/quality.json").is_file():
         pytest.skip("This integration check uses verified local explorer artifacts")
     monkeypatch.syspath_prepend(str(ROOT / "app"))
-    app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=40).run()
-    app.radio[0].set_value("Research and reports").run()
+    app = AppTest.from_string(
+        'from streamlit_app import render_workspace\nrender_workspace("Research and reports")',
+        default_timeout=40,
+    ).run()
     assert not app.exception
     assert app.title[0].value == "Research and reports"
     names = [x.label for x in app.get("download_button")]

@@ -1,6 +1,6 @@
 # ClimateShield — Geospatial Climate Risk & Disaster Intelligence Platform
 
-ClimateShield is an open-source research platform for historical flood analysis in Sindh, Pakistan. It maps Sentinel-1-derived inundation, estimates overlap with population and cropland inventories, and evaluates how susceptibility models transfer across geography and flood episodes. A local Streamlit application presents the verified outputs and their limits.
+ClimateShield is an open-source research platform for historical flood analysis in Sindh, Pakistan. It maps Sentinel-1-derived inundation, estimates overlap with population and cropland inventories, and evaluates how susceptibility models transfer across geography and flood episodes. A local Streamlit dashboard presents the verified outputs and their limits. It includes an interactive flood atlas, fixed-inventory exposure views, and cross-event model comparison.
 
 ![ClimateShield executive overview with the 30 August 2022 flood map](docs/screenshots/release-overview.png)
 

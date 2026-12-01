@@ -1,6 +1,6 @@
 # ClimateShield application gallery
 
-These screenshots show the working local application in a clean 1920 × 1080 Edge viewport. The original captures are preserved in the `v1.0.0` and `v2.0.0` Git tags.
+These screenshots show the v2.1 interface and its local research outputs in a 1920 × 1080 Edge viewport. Earlier galleries are preserved in the Git tags.
 
 ![ClimateShield executive overview](screenshots/release-overview.png)
 
@@ -14,6 +14,10 @@ These screenshots show the working local application in a clean 1920 × 1080 Edg
 | Reliability and uncertainty | [Calibration, selective prediction and the withholding decision](screenshots/release-reliability.png) |
 | Data quality and provenance | [Acquisition coverage and source register](screenshots/release-provenance.png) |
 | Research and reports | [Case study PDF and data downloads](screenshots/release-reports.png) |
+| Flood observations | [Acquisition chooser and observation-class areas](screenshots/release-observations.png) |
+| Scenario sensitivity | [Footprint and population allocation sensitivity](screenshots/release-scenarios.png) |
+| Rainfall climatology | [Monthly CHIRPS and calendar-month normals](screenshots/release-rainfall.png) |
+| 2022 model archive | [Original geographic holdout](screenshots/release-archive.png) |
 
 ## Suggested LinkedIn sequence
 
@@ -25,4 +29,4 @@ These screenshots show the working local application in a clean 1920 × 1080 Edg
 
 ## Image attribution
 
-Maps were generated using Copernicus Emergency Management Service information (2022), Global Flood Monitoring, European Union. The project aggregates observation classes for display and clips or overlays the products to the analysis footprint. District outlines derive from [Pakistan COD-AB](https://data.humdata.org/dataset/cod-ab-pak), credited to WFP and OCHA under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Exposure plots incorporate derived statistics from [WorldPop](https://doi.org/10.5258/SOTON/WP00839), University of Southampton, and [ESA WorldCover project 2021](https://esa-worldcover.org/en/data-access), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WorldCover contains modified Copernicus Sentinel data (2021). See [data sources](../DATA_SOURCES.md) for exact vintages and the mirror used.
+Maps were generated using Copernicus Emergency Management Service information (2022), Global Flood Monitoring, European Union. Display previews resample the classified observation rasters with nearest-neighbour sampling. Optional background context uses the pinned ESA WorldCover 2021 tiles reprojected for display. The analysis, original rasters and tabulated areas are unchanged. District outlines derive from [Pakistan COD-AB](https://data.humdata.org/dataset/cod-ab-pak), credited to WFP and OCHA under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Exposure plots incorporate derived statistics from [WorldPop](https://doi.org/10.5258/SOTON/WP00839), University of Southampton, and [ESA WorldCover project 2021](https://esa-worldcover.org/en/data-access), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WorldCover contains modified Copernicus Sentinel data (2021). See [data sources](../DATA_SOURCES.md) for exact vintages and the mirror used.

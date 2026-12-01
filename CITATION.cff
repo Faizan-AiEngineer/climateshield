@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the software and the original datasets separately."
 title: "ClimateShield — Geospatial Climate Risk & Disaster Intelligence Platform"
 type: software
-version: 2.0.3
+version: 2.1.0
 authors:
   - name: "ClimateShield project"
 license: MIT

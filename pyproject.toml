@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "climateshield-ai"
-version = "2.0.3"
+version = "2.1.0"
 description = "ClimateShield — Geospatial Climate Risk & Disaster Intelligence Platform"
 requires-python = ">=3.13,<3.14"
 dependencies = [
