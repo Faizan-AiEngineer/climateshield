@@ -1,0 +1,9 @@
+.git
+.venv*
+.local
+data/raw
+data/processed
+artifacts
+output
+docs/screenshots
+__pycache__

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the software and the original datasets separately."
+title: "ClimateShield AI"
+type: software
+version: 1.0.0
+authors:
+  - name: "ClimateShield AI project"
+license: MIT
+keywords:
+  - flood susceptibility
+  - spatial validation
+  - geospatial exposure
+  - Pakistan

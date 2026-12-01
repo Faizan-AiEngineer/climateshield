@@ -1,0 +1,443 @@
+{
+  "hosts": [
+    "ai4edataeuwest.blob.core.windows.net",
+    "coastwatch.pfeg.noaa.gov",
+    "copernicus-dem-30m.s3.amazonaws.com",
+    "data-geo.baobabtech.app",
+    "data.chc.ucsb.edu",
+    "data.eodc.eu",
+    "data.humdata.org",
+    "data.worldpop.org",
+    "esa-worldcover.s3.amazonaws.com",
+    "hdx-ckan-resources-prod.s3.eu-west-1.amazonaws.com",
+    "s3.eu-central-1.amazonaws.com",
+    "s3.us-east-1.amazonaws.com",
+    "services.arcgis.com",
+    "upwell.pfeg.noaa.gov"
+  ],
+  "sources": [
+    {
+      "id": "2022-08-30_ensemble_flood_extent",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/AS020M/2022/08/30/ENSEMBLE_FLOOD_20220830T012551_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-08-30T01:25:51Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220830T012551_VV_AS020M_E015N027T3",
+        "processed": "2024-05-29T15:30:10.978261Z",
+        "layer": "ensemble_flood_extent",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "5613557479b1aeb9a135939aba1e4d989d2d06c2587610ae59cf29017fa48152"
+    },
+    {
+      "id": "2022-08-30_exclusion_mask",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/AS020M/2022/08/30/EXCLUSION_LAYER_20220830T012551_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-08-30T01:25:51Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220830T012551_VV_AS020M_E015N027T3",
+        "processed": "2024-05-29T15:30:10.978261Z",
+        "layer": "exclusion_mask",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "bad06891a3aa224cf7fd8d74b0414ea0d14b9a9d58c4e80384708ff34db66953"
+    },
+    {
+      "id": "2022-08-30_reference_water_mask",
+      "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N027T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170803T011726_20210830T011817_MONTH-_E015N027T3_AS020M_V04.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-08-30T01:25:51Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220830T012551_VV_AS020M_E015N027T3",
+        "processed": "2024-05-29T15:30:10.978261Z",
+        "layer": "reference_water_mask",
+        "initial_seed": "same ETag and byte length as originally acquired reference tile"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "29acff9197f402e324bd728124941840bad49adf27e072c676db85a781add014"
+    },
+    {
+      "id": "2022-08-30_advisory_flags",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/AS020M/2022/08/30/ADVFLAG_20220830T012551_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-08-30T01:25:51Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220830T012551_VV_AS020M_E015N027T3",
+        "processed": "2024-05-29T15:30:10.978261Z",
+        "layer": "advisory_flags",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "ddc2752721cb1ce075563850aa41ee0e0498154afe10c288e4c5acf15b54fa50"
+    },
+    {
+      "id": "2022-09-06_ensemble_flood_extent",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/AS020M/2022/09/06/ENSEMBLE_FLOOD_20220906T011759_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-09-06T01:17:59Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220906T011759_VV_AS020M_E015N027T3",
+        "processed": "2024-06-01T02:30:00.428000Z",
+        "layer": "ensemble_flood_extent",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "9c2f2beda474c5c240d024839bf825986f6b55ed10b01c5d5af7ef4b1607147f"
+    },
+    {
+      "id": "2022-09-06_exclusion_mask",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/AS020M/2022/09/06/EXCLUSION_LAYER_20220906T011759_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-09-06T01:17:59Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220906T011759_VV_AS020M_E015N027T3",
+        "processed": "2024-06-01T02:30:00.428000Z",
+        "layer": "exclusion_mask",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "f3796039343567fc2dbcd1735fab09a6210776e02dc079621448d68b07304603"
+    },
+    {
+      "id": "2022-09-06_reference_water_mask",
+      "url": "https://data.eodc.eu/collections/GFM_REFWATER/V04/EQUI7_AS020M/E015N027T3/REFERENCE_WATER_OUT_S1-_IW_GRDH_1S-V_20170903T134323_20210930T134418_MONTH-_E015N027T3_AS020M_V04.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-09-06T01:17:59Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220906T011759_VV_AS020M_E015N027T3",
+        "processed": "2024-06-01T02:30:00.428000Z",
+        "layer": "reference_water_mask",
+        "initial_seed": "same ETag and byte length as originally acquired reference tile"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "e84fefcd4240e262fdcb008ec8113cd5aa74dc195feed85ea28479685d7ff045"
+    },
+    {
+      "id": "2022-09-06_advisory_flags",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/AS020M/2022/09/06/ADVFLAG_20220906T011759_VV_AS020M_E015N027T3.tif",
+      "version": "GFM v3.1.0 archive V02",
+      "licence": "https://global-flood.emergency.copernicus.eu/terms-of-service/",
+      "attribution": "Copernicus Emergency Management Service, Global Flood Monitoring (EODC)",
+      "resolution": "20 m",
+      "temporal": "2022-09-06T01:17:59Z",
+      "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"false_easting\",4340913.84808],PARAMETER[\"false_northing\",4812712.92347],PARAMETER[\"longitude_of_center\",94.0],PARAMETER[\"latitude_of_center\",47.0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "coverage": [
+        65.6758712646228,
+        23.950976574927463,
+        69.22837089483659,
+        27.289601841876518
+      ],
+      "history": {
+        "item": "ENSEMBLE_FLOOD_20220906T011759_VV_AS020M_E015N027T3",
+        "processed": "2024-06-01T02:30:00.428000Z",
+        "layer": "advisory_flags",
+        "initial_seed": "selected Sentinel-1 slice asset"
+      },
+      "limitations": "Scene and mask support vary. Flood detection excludes reference water and may miss inundation.",
+      "suffix": ".tif",
+      "max_bytes": 25165824,
+      "use_ranges": false,
+      "sha256": "4cd67788fc6a938ab726a72ad120880bb0bf30a98bf898b53784f5bb2d4c89d0"
+    },
+    {
+      "id": "dem_n26_00_e067_00",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_E067_00_DEM/Copernicus_DSM_COG_10_N26_00_E067_00_DEM.tif",
+      "version": "GLO-30 public AWS DGED 2021_1",
+      "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "resolution": "1 arc-second nominal",
+      "temporal": "2011\u20132015 acquisitions; 2021_1 public distribution",
+      "crs": "EPSG:4326; EGM2008 heights (EPSG:3855)",
+      "coverage": "N26_00_E067_00",
+      "history": "Public tiled, edited digital surface model",
+      "limitations": "Surface includes structures and vegetation.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": true,
+      "sha256": "303eb16067b741443faaa185040af655786e6b33cd3a29abdfd8042f9863ea07"
+    },
+    {
+      "id": "dem_n26_00_e068_00",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_E068_00_DEM/Copernicus_DSM_COG_10_N26_00_E068_00_DEM.tif",
+      "version": "GLO-30 public AWS DGED 2021_1",
+      "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "resolution": "1 arc-second nominal",
+      "temporal": "2011\u20132015 acquisitions; 2021_1 public distribution",
+      "crs": "EPSG:4326; EGM2008 heights (EPSG:3855)",
+      "coverage": "N26_00_E068_00",
+      "history": "Public tiled, edited digital surface model",
+      "limitations": "Surface includes structures and vegetation.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": true,
+      "sha256": "4886742ea952d6a1f779ac0684ae57cb2235ef97c7d78dd3c4bcc5c04997258e"
+    },
+    {
+      "id": "dem_n27_00_e067_00",
+      "url": "https://s3.eu-central-1.amazonaws.com/copernicus-dem-30m/Copernicus_DSM_COG_10_N27_00_E067_00_DEM/Copernicus_DSM_COG_10_N27_00_E067_00_DEM.tif",
+      "version": "GLO-30 public AWS DGED 2021_1",
+      "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "resolution": "1 arc-second nominal",
+      "temporal": "2011\u20132015 acquisitions; 2021_1 public distribution",
+      "crs": "EPSG:4326; EGM2008 heights (EPSG:3855)",
+      "coverage": "N27_00_E067_00",
+      "history": "Public tiled, edited digital surface model",
+      "limitations": "Surface includes structures and vegetation.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": true,
+      "sha256": "5a45f66c9a5297bf93649cc22848e97f4c4bd6de6b99ab4ed9e0ff1e2c5cd280"
+    },
+    {
+      "id": "dem_n27_00_e068_00",
+      "url": "https://s3.eu-central-1.amazonaws.com/copernicus-dem-30m/Copernicus_DSM_COG_10_N27_00_E068_00_DEM/Copernicus_DSM_COG_10_N27_00_E068_00_DEM.tif",
+      "version": "GLO-30 public AWS DGED 2021_1",
+      "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "resolution": "1 arc-second nominal",
+      "temporal": "2011\u20132015 acquisitions; 2021_1 public distribution",
+      "crs": "EPSG:4326; EGM2008 heights (EPSG:3855)",
+      "coverage": "N27_00_E068_00",
+      "history": "Public tiled, edited digital surface model",
+      "limitations": "Surface includes structures and vegetation.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": true,
+      "sha256": "b744429e90713cfd041041461bd33d0220710a129db02dbdd83b48f99052f436"
+    },
+    {
+      "id": "land_n24e066",
+      "url": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E066_Map.tif",
+      "version": "2021 v200",
+      "licence": "CC BY 4.0",
+      "attribution": "ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+      "resolution": "10 m nominal",
+      "temporal": "2021; published 2022-10-28",
+      "crs": "EPSG:4326",
+      "coverage": "N24E066",
+      "history": {
+        "origin": "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E066_Map.tif",
+        "method": "Native window from losslessly re-encoded COG mirror",
+        "bbox": [
+          67.44,
+          26.24,
+          68.41,
+          27.16
+        ]
+      },
+      "limitations": "Land-cover classes include mapped cropland; regional classification errors are possible.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": false,
+      "raster_window": [
+        67.44,
+        26.24,
+        68.41,
+        27.16
+      ],
+      "raster_access": "planetary",
+      "sha256": "8d61afaae59be8b14f5a3d3bbb786c3cdc058491ed456cdedbd1fd195f001299"
+    },
+    {
+      "id": "land_n27e066",
+      "url": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E066_Map.tif",
+      "version": "2021 v200",
+      "licence": "CC BY 4.0",
+      "attribution": "ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+      "resolution": "10 m nominal",
+      "temporal": "2021; published 2022-10-28",
+      "crs": "EPSG:4326",
+      "coverage": "N27E066",
+      "history": {
+        "origin": "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E066_Map.tif",
+        "method": "Native window from losslessly re-encoded COG mirror",
+        "bbox": [
+          67.44,
+          26.24,
+          68.41,
+          27.16
+        ]
+      },
+      "limitations": "Land-cover classes include mapped cropland; regional classification errors are possible.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": false,
+      "raster_window": [
+        67.44,
+        26.24,
+        68.41,
+        27.16
+      ],
+      "raster_access": "planetary",
+      "sha256": "656961cace78d6bdc1b761149aa617438071612a4f712d9d9847cb8fb7f3ae5e"
+    },
+    {
+      "id": "population",
+      "url": "https://data-geo.baobabtech.app/worldpop/r2025a/100m/2022/PAK.tif",
+      "version": "Global2 R2025A v1 constrained",
+      "licence": "CC BY 4.0",
+      "attribution": "WorldPop, University of Southampton",
+      "resolution": "3 arc-seconds",
+      "temporal": "2022 retrospective population estimates",
+      "crs": "EPSG:4326",
+      "coverage": "Pakistan",
+      "history": {
+        "origin": "https://data-geo.baobabtech.app/worldpop/r2025a/100m/2022/PAK.tif",
+        "method": "Native window from losslessly re-encoded COG mirror",
+        "bbox": [
+          67.44,
+          26.24,
+          68.41,
+          27.16
+        ]
+      },
+      "limitations": "Persons per cell. Estimates do not locate actual people.",
+      "suffix": ".tif",
+      "max_bytes": 268435456,
+      "use_ranges": false,
+      "raster_window": [
+        67.44,
+        26.24,
+        68.41,
+        27.16
+      ],
+      "sha256": "6b505ec5862380faee27a482a855c4ce72fda9142e4d6b333c767b15fd41dea7",
+      "raster_access": "public"
+    },
+    {
+      "id": "districts",
+      "url": "https://services.arcgis.com/Sf0q24s0oDKgX14j/ArcGIS/rest/services/pak_admbnda_adm2_wfp_20220909/FeatureServer/0/query?where=1%3D1&geometry=67.45%2C26.25%2C68.40%2C27.15&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&inSR=4326&outSR=4326&outFields=%2A&f=geojson",
+      "version": "WFP Pakistan COD-AB ADM2 2022-09-09",
+      "licence": "CC BY 3.0 IGO",
+      "attribution": "WFP / OCHA Humanitarian Data Exchange",
+      "resolution": "Level 2 district polygons",
+      "temporal": "Reference boundaries with 2022 vintage; hosted snapshot 2026",
+      "crs": "EPSG:4326",
+      "coverage": "Pakistan",
+      "history": "Bounded public WFP ArcGIS envelope query for the approved pilot",
+      "limitations": "District summaries cover only the analysed part of each district.",
+      "suffix": ".geojson",
+      "max_bytes": 8388608,
+      "use_ranges": false,
+      "sha256": "895ed21e602c777001e9ba3bcec28eb93fba0656e119be6ae8d737123fa95933"
+    },
+    {
+      "id": "rain_climatology",
+      "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.nc?precip[(1991-01-01T00:00:00Z):(2020-12-01T00:00:00Z)][(26.175):(27.225)][(67.375):(68.475)]",
+      "version": "CHIRPS v2 final monthly / NOAA ERDDAP subset",
+      "licence": "CC0 1.0",
+      "attribution": "Climate Hazards Center, UCSB; NOAA SWFSC ERDDAP",
+      "resolution": "0.05 degrees",
+      "temporal": "1991-01 through 2020-12, monthly",
+      "crs": "EPSG:4326",
+      "coverage": [
+        67.375,
+        26.175,
+        68.475,
+        27.225
+      ],
+      "history": "ERDDAP static spatiotemporal subset. Validate every month and native cell.",
+      "limitations": "Coarse satellite and station rainfall; climatology does not resolve cell-scale rainfall.",
+      "suffix": ".nc",
+      "max_bytes": 2097152,
+      "use_ranges": false,
+      "accept_gzip": true,
+      "sha256": "378f5d92cfac6079e50f0e95d90398ced87cfa5f04ad0e11c337c871254b9dd9"
+    }
+  ]
+}

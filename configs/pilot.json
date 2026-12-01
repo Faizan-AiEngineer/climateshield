@@ -1,0 +1,14 @@
+{
+  "name": "Dadu–Manchar, Sindh, Pakistan",
+  "bbox": [67.45, 26.25, 68.40, 27.15],
+  "primary": "2022-08-30",
+  "secondary": "2022-09-06",
+  "cutoff": "2022-06-01",
+  "grid_crs": "+proj=laea +lat_0=26.7 +lon_0=67.925 +datum=WGS84 +units=m +no_defs",
+  "resolution_m": 250,
+  "observation_resolution_m": 25,
+  "minimum_valid_fraction": 0.9,
+  "dry_maximum": 0.05,
+  "flood_minimum": 0.5,
+  "phase1_limit_gib": 15
+}
