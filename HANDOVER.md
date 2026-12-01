@@ -1,8 +1,8 @@
-# ClimateShield AI v2.0.0 handover
+# ClimateShield engineering handover
 
 **B. Ready with documented limitations.** The local engineering project supports qualified historical mapping, a same-event change comparison, independently reserved temporal evaluation and transparent exposure scenarios. It remains a methods case study. Stronger research publication claims require independent reference labels and more events.
 
-[Open the verified local application](http://127.0.0.1:8504). The repository and publication drafts remain local.
+[Open the verified local application](http://127.0.0.1:8504). The measurements below record the v2.0.0 engineering review. See [the changelog](CHANGELOG.md) for the v2.0.1 public patch.
 
 ## Phase completion
 
@@ -42,9 +42,8 @@ Comparable stages use one numerical worker. The six-acquisition atlas took about
 
 ## Deliverables
 
-- [Screenshot gallery](docs/SCREENSHOTS_V2.md)
+- [Public application gallery](docs/SCREENSHOTS.md)
 - [Manuscript outline and abstract](research/MANUSCRIPT_V2.md)
-- [CV, LinkedIn and GitHub copy](docs/PORTFOLIO.md)
 - [Interview preparation](docs/INTERVIEW.md)
 - [Local release assessment](research/RELEASE_REVIEW.md)
 

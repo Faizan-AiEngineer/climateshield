@@ -1,11 +1,7 @@
-# Release files
+# Distribution contents
 
-The local release candidate includes source code, tests, an exact dependency lock, the frozen protocol, the source manifest, Markdown documentation, attributed browser screenshots, and prepared CI and container definitions.
+The public Git repository contains source, tests, a pinned package lock, acquisition manifests, scientific evidence summaries and attributed screenshots. Tags `v1.0.0` and `v2.0.0` preserve the original trees. The `v2.0.1` release adds the branded case study as a GitHub release asset.
 
-Provider input bytes, raw source registry, intermediate rasters, generated benchmark tables, audit outputs, PDF outputs, Python environments and caches are ignored by Git. The local application uses these generated files after running the research stages. Source data terms apply when redistributing maps, and the MIT licence covers the project's code.
+Provider raster and vector files, intermediate rasters, detailed generated tables, local audit logs, environments and caches remain outside Git. Rebuild them with the [reproduction guide](../research/REPRODUCIBILITY_V2.md). The application exposes bounded exports from the verified local outputs.
 
-The benchmark JSON, case-study PDF, exposure CSV, bounded district GeoJSON, and labelled GeoTIFF can be downloaded from the local application. Their provenance is recorded in the source and run manifests. The Git repository remains unpublished. No hosted CI or container execution is represented as verified.
-
-## v2 release scope
-
-Versioned source and evidence documentation, pinned acquisitions, tests and browser screenshots are included. Downloaded rasters, stage artifacts, audit logs, generated PDFs and environment directories remain local. The [v2 release review](../research/RELEASE_REVIEW.md) documents the supported scope. The Git release remains unpublished.
+The [MIT licence](../LICENSE) covers the project code. Provider terms apply to third-party material. The case study uses attributed Copernicus GFM display maps and aggregated inventory statistics. The gallery [credits source data and describes modifications](SCREENSHOTS.md#image-attribution). See [data sources and attribution](../DATA_SOURCES.md) for dataset terms.

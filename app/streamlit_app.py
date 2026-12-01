@@ -16,6 +16,7 @@ from presentation import (
 )
 from v2_workspaces import atlas_workspace, transfer_workspace, v2_downloads
 
+from climateshield import PROJECT_TITLE
 from climateshield.registry import checked_output
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,19 +24,21 @@ DATA = ROOT / "data" / "processed"
 RESULTS = ROOT / "artifacts"
 REPORT = ROOT / "output" / "pdf" / "dadu-manchar-2022.pdf"
 PAGES = (
-    "Overview",
+    "Executive overview",
+    "Historical flood atlas",
     "Flood observations",
-    "Exposure",
+    "Population exposure",
+    "Agricultural exposure",
     "Scenario sensitivity",
     "Rainfall climatology",
     "Model laboratory",
-    "Data lineage",
-    "Historical flood atlas",
-    "Transfer and reliability",
-    "Reports and exports",
+    "Reliability and uncertainty",
+    "2022 model archive",
+    "Data quality and provenance",
+    "Research and reports",
 )
 
-st.set_page_config(page_title="ClimateShield AI | Dadu–Manchar", page_icon="◈", layout="wide")
+st.set_page_config(page_title=PROJECT_TITLE, layout="wide")
 st.markdown(STYLE, unsafe_allow_html=True)
 
 
@@ -78,21 +81,20 @@ def section(title, description):
 
 with st.sidebar:
     st.markdown(
-        '<div class="sidebar-mark" aria-hidden="true">CS</div>'
-        '<div class="brand-name">ClimateShield AI</div>'
-        '<div class="brand-detail">Dadu–Manchar flood study</div>',
+        '<div class="brand-name">ClimateShield</div>'
+        '<div class="brand-detail">Geospatial Climate Risk &amp; Disaster Intelligence Platform</div>',
         unsafe_allow_html=True,
     )
     page = st.radio("Workspace", PAGES, label_visibility="collapsed")
     st.divider()
-    st.caption("Sindh, Pakistan · Historical research · v2")
+    st.caption("Study area: Sindh, Pakistan")
 
 
 try:
     qa = get_json(DATA / "quality.json")
     boundaries = get_json(DATA / "districts.geojson")
 except (FileNotFoundError, ValueError, KeyError):
-    st.title("ClimateShield AI")
+    st.title(PROJECT_TITLE)
     st.info(
         "Validated pilot artifacts are unavailable. Build the data foundation from the project README."
     )
@@ -124,13 +126,10 @@ def historical_map(date, district, mode, key):
     show_chart(map_figure(values, qa, geometries, field, district=district, mode=mode), key)
 
 
-if page == "Overview":
-    st.markdown(
-        '<div class="welcome"><strong>Historical flood case study · 2022</strong>'
-        "<h1>Dadu–Manchar flood intelligence</h1>"
-        "<p>Explore satellite-observed inundation, population and cropland exposure, "
-        "and the limits of a spatial susceptibility benchmark.</p></div>",
-        unsafe_allow_html=True,
+if page == "Executive overview":
+    section(
+        "Dadu–Manchar flood study",
+        "Historical inundation, exposure and model validation for the lower Indus floodplain.",
     )
     stats = st.columns(4)
     stats[0].metric("Pilot extent", f"{qa['pilot_km2']:,.0f} km²", border=True)
@@ -160,11 +159,12 @@ if page == "Overview":
         st.caption(
             "Flood fraction uses reliable observed land within each 250 m cell. Grey indicates unavailable flood evidence."
         )
-        st.write(
-            "Source: Copernicus EMS Global Flood Monitoring. Coverage and masks apply to each acquisition."
+        st.caption(
+            "Map: European Union, Copernicus EMS Global Flood Monitoring (2022). District outlines: WFP/OCHA COD-AB."
         )
         if exposure.get("refusals", {}).get("change"):
-            st.warning(exposure["refusals"]["change"])
+            st.warning("6 September 2022: " + exposure["refusals"]["change"])
+        st.caption("The historical atlas provides a qualified comparison with 11 September 2022.")
         st.caption("Research only. Exposure estimates describe overlap with mapped inundation.")
 
 elif page == "Flood observations":
@@ -207,51 +207,86 @@ elif page == "Flood observations":
         st.dataframe(chart, width="stretch", hide_index=True)
         st.caption("Extent statistics describe the full pilot. The district control clips the map.")
 
-elif page == "Exposure":
-    section("Exposure", "Estimated people and mapped cropland within the observed flood footprint.")
+elif page in ("Population exposure", "Agricultural exposure"):
+    people = page == "Population exposure"
+    metric, unit, source, description = (
+        (
+            "potentially_exposed_population",
+            "Modelled residents",
+            "WorldPop 2022",
+            "Residents estimated within the reliably mapped flood footprint.",
+        )
+        if people
+        else (
+            "potentially_exposed_cropland_km2",
+            "Cropland (km²)",
+            "ESA WorldCover 2021 v200",
+            "Mapped cropland within the reliably mapped flood footprint.",
+        )
+    )
+    section(page, description)
     if "exposure.csv" not in exposure.get("outputs", {}):
         st.info("Verified exposure artifacts are unavailable.")
     else:
-        date = st.selectbox("Exposure observation", dates, format_func=date_title)
-        district = st.selectbox("District", districts)
+        filters = st.columns(2)
+        date = filters[0].selectbox(
+            "Exposure observation", dates, format_func=date_title, key=f"{page}-date"
+        )
+        district = filters[1].selectbox("District", districts, key=f"{page}-district")
         values = table(RESULTS / "exposure.csv", exposure["outputs"]["exposure.csv"])
         values = values[values.date.eq(date)]
         if district in geometries:
             values = values[values.district.eq(district)]
-        if len(values):
-            for metric, title, unit in (
-                (
-                    "potentially_exposed_population",
-                    "Potential population exposure",
-                    "Modelled people",
-                ),
-                (
-                    "potentially_exposed_cropland_km2",
-                    "Potential cropland exposure",
-                    "Cropland (km²)",
-                ),
-            ):
-                part = values.dropna(subset=[metric])
-                if len(part):
-                    st.subheader(title)
-                    show_chart(horizontal_bars(part, metric, "district", unit), metric)
-            st.dataframe(values, width="stretch", hide_index=True)
-            if "land_cover.csv" in exposure["outputs"]:
-                cover = table(RESULTS / "land_cover.csv", exposure["outputs"]["land_cover.csv"])
-                cover = cover[cover.date.eq(date) & cover.district_id.isin(values.district_id)]
-                st.subheader("Land cover within inundation")
-                st.dataframe(
-                    cover.groupby("land_cover")[["observed_km2", "within_inundation_km2"]]
-                    .sum()
-                    .sort_values("within_inundation_km2", ascending=False),
-                    width="stretch",
-                )
-        else:
+        valid = values.dropna(subset=[metric])
+        if valid.empty:
             st.warning(
                 exposure.get("refusals", {}).get(date, "No validated rows match this selection.")
             )
+        else:
+            total = valid[metric].sum()
+            cards = st.columns(2)
+            display = f"{total:,.0f}" if people else f"{total:,.1f} km²"
+            cards[0].metric(
+                unit if people else "Mapped cropland within inundation", display, border=True
+            )
+            cards[1].metric("Inventory", source, border=True)
+            chart, detail = st.columns([1.7, 1])
+            with chart:
+                st.subheader("Overlap by district")
+                show_chart(horizontal_bars(valid, metric, "district", unit), metric)
+            with detail:
+                st.subheader("District totals")
+                st.dataframe(
+                    valid[["district", metric]],
+                    hide_index=True,
+                    width="stretch",
+                    column_config={
+                        "district": "District",
+                        metric: st.column_config.NumberColumn(
+                            unit, format="%.0f" if people else "%.1f"
+                        ),
+                    },
+                )
+            if "land_cover.csv" in exposure["outputs"] and not people:
+                cover = table(RESULTS / "land_cover.csv", exposure["outputs"]["land_cover.csv"])
+                cover = cover[cover.date.eq(date) & cover.district_id.isin(values.district_id)]
+                with st.expander("Other land classes within inundation"):
+                    st.dataframe(
+                        cover.groupby("land_cover")[["observed_km2", "within_inundation_km2"]]
+                        .sum()
+                        .sort_values("within_inundation_km2", ascending=False),
+                        width="stretch",
+                    )
+        if people:
+            st.caption(
+                "WorldPop counts are allocated by overlap, assuming uniform population within each source cell. Overlap does not measure people present, displacement or losses."
+            )
+        else:
+            st.caption(
+                "ESA WorldCover class 40 represents mapped cropland. Overlap does not measure crop damage or losses."
+            )
         st.caption(
-            "WorldPop counts are apportioned by overlap. The allocation assumes uniform population within each source cell."
+            "Flood footprint: European Union, Copernicus EMS Global Flood Monitoring (2022)."
         )
 
 elif page == "Scenario sensitivity":
@@ -310,9 +345,9 @@ elif page == "Rainfall climatology":
     else:
         st.info("The validated rainfall climatology is unavailable.")
 
-elif page == "Model laboratory":
+elif page == "2022 model archive":
     section(
-        "Model laboratory",
+        "2022 model archive",
         "Spatially held-out evaluation against the 30 August GFM flood reference.",
     )
     if not benchmark or not benchmark.get("experiments"):
@@ -428,30 +463,74 @@ elif page == "Model laboratory":
 elif page == "Historical flood atlas":
     atlas_workspace(ROOT, geometries)
 
-elif page == "Transfer and reliability":
-    transfer_workspace(ROOT)
+elif page in ("Model laboratory", "Reliability and uncertainty"):
+    transfer_workspace(ROOT, reliability=page == "Reliability and uncertainty")
 
-elif page == "Data lineage":
-    section("Data lineage", "Source versions, acquisition timestamps, licences and quality checks.")
-    index = get_json(ROOT / "data" / "raw" / "registry.json")
+elif page == "Data quality and provenance":
+    section(page, "Acquisition dates, observation support and source checksums.")
+    atlas_index = RESULTS / "v2" / "atlas" / "atlas.json"
+    if atlas_index.is_file():
+        atlas = get_json(atlas_index)
+        rows = [
+            {
+                "Region": atlas["regions"][row["region"]]["name"],
+                "Acquired (UTC)": row["timestamp"],
+                "GFM version": row["version"],
+                "Reliable observed land": f"{row['coverage']:.1%}",
+                "Evidence status": row["status"],
+            }
+            for row in atlas["observations"].values()
+        ]
+        st.subheader("Satellite observation register")
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     columns = ["version", "resolution", "temporal", "licence", "acquired_utc", "sha256", "url"]
-    st.dataframe(pd.DataFrame.from_dict(index, orient="index")[columns], width="stretch")
-    st.metric("Critical feature gaps", f"{qa['critical_feature_missing_cells']:,} cells")
-    st.dataframe(
-        pd.Series(qa["feature_coverage"], name="Fraction of pilot grid").rename_axis("Feature")
-    )
+    left, right = st.columns([1.9, 1])
+    with left:
+        st.subheader("Source manifest")
+        location = ROOT / "data" / "raw" / "registry.json"
+        if location.is_file():
+            index = get_json(location)
+            st.dataframe(
+                pd.DataFrame.from_dict(index, orient="index").reindex(columns=columns),
+                width="stretch",
+                height=255,
+            )
+        else:
+            st.info("The local source registry is unavailable.")
+    with right:
+        st.subheader("Feature coverage")
+        st.metric("Cells missing critical features", f"{qa['critical_feature_missing_cells']:,}")
+        st.dataframe(
+            pd.Series(qa["feature_coverage"], name="Fraction of pilot grid").rename_axis("Feature"),
+            height=165,
+        )
     if qa["missing_sources"]:
         st.warning("Missing manifest assets: " + ", ".join(qa["missing_sources"]))
     st.caption(
-        "Source dates and public terms are recorded alongside file or native-window checksums."
+        "Observation coverage measures valid support. It does not measure detection accuracy."
     )
 
 else:
     section(
-        "Reports and exports",
-        "Download the validated case study, analysis summaries and spatial layers.",
+        "Research and reports",
+        "Download the case study, benchmark evidence and analysis layers.",
     )
-    v2_downloads(ROOT)
+    downloads, notes = st.columns([1.1, 1])
+    with notes:
+        st.subheader("Research scope")
+        st.write(
+            "The case study covers the 2022 Dadu–Manchar observations, fixed-inventory exposure, "
+            "and independent-event model validation. It records observation gaps and why numeric "
+            "flood probabilities are withheld."
+        )
+        st.markdown(
+            "[Reproduce the analysis](https://github.com/Faizan-AiEngineer/climateshield/blob/main/research/REPRODUCIBILITY_V2.md)  \n"
+            "[Review data sources and attribution](https://github.com/Faizan-AiEngineer/climateshield/blob/main/DATA_SOURCES.md)"
+        )
+        st.caption("These historical outputs are for research and reproducibility.")
+    with downloads:
+        v2_downloads(ROOT)
+        st.subheader("2022 baseline and spatial layers")
     files = [
         (DATA / "districts.geojson", "District boundaries (GeoJSON)", "application/geo+json"),
         (DATA / f"observation_{primary}.tif", "30 August observation (GeoTIFF)", "image/tiff"),
@@ -462,11 +541,8 @@ else:
         files.append((RESULTS / "exposure.csv", "District exposure (CSV)", "text/csv"))
     report_index = output_json("report.json", qa)
     if REPORT.is_file() and report_index:
-        files.insert(0, (REPORT, "Case study report (PDF)", "application/pdf"))
+        files.insert(0, (REPORT, "Archived 2022 case study (PDF)", "application/pdf"))
     for path, label, mime in files:
         if path.is_file() and path.stat().st_size <= 20 * 1024**2:
             with path.open("rb") as file:
-                st.download_button(label, file.read(), file_name=path.name, mime=mime)
-    st.caption(
-        "Use these outputs for research and reproducibility. Operational decisions require authoritative sources."
-    )
+                downloads.download_button(label, file.read(), file_name=path.name, mime=mime)

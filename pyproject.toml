@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "climateshield-ai"
-version = "2.0.0"
-description = "Reproducible flood observation, exposure and susceptibility research for Dadu–Manchar"
+version = "2.0.1"
+description = "ClimateShield — Geospatial Climate Risk & Disaster Intelligence Platform"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "numpy", "scipy", "rasterio", "shapely", "pyproj",
@@ -15,6 +15,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "pip-audit", "detect-secrets"]
+
+[project.urls]
+Repository = "https://github.com/Faizan-AiEngineer/climateshield"
 
 [tool.setuptools.packages.find]
 where = ["src"]

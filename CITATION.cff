@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "Cite the software and the original datasets separately."
-title: "ClimateShield AI"
+title: "ClimateShield — Geospatial Climate Risk & Disaster Intelligence Platform"
 type: software
-version: 2.0.0
+version: 2.0.1
 authors:
-  - name: "ClimateShield AI project"
+  - name: "ClimateShield project"
 license: MIT
+repository-code: "https://github.com/Faizan-AiEngineer/climateshield"
 keywords:
   - flood susceptibility
   - spatial validation

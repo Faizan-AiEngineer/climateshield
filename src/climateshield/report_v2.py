@@ -11,7 +11,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
-from . import atlas
+from . import CASE_STUDY, CASE_STUDY_MANIFEST, PROJECT_TITLE, atlas
 from .evidence import approved_artifact
 from .processing import read_json
 from .registry import sha256, write_json
@@ -29,6 +29,12 @@ COLORS = np.array(
     dtype=np.uint8,
 )
 LABELS = ("Unknown", "Dry", "Flood", "Reference water", "Excluded", "Advisory")
+REPOSITORY = "https://github.com/Faizan-AiEngineer/climateshield"
+
+
+def source_link(c, x, y, label, url):
+    text(c, x, y, label, size=8.5, color="#186257")
+    c.linkURL(url, (x, y - 2, x + c.stringWidth(label, "Helvetica", 8.5), y + 8))
 
 
 def map_pixels(frame, metadata):
@@ -48,7 +54,7 @@ def page(c, number, header, title, subtitle):
     text(c, 42, height - 120, subtitle, size=10.5, color="#e1eee7")
     c.setStrokeColor(HexColor("#cadbd0"))
     c.line(42, 50, width - 42, 50)
-    text(c, 42, 31, "ClimateShield AI 2.0 | Historical research case study", size=9, color=MUTED)
+    text(c, 42, 31, "ClimateShield | Historical flood research case study", size=9, color=MUTED)
     text(c, width - 56, 31, str(number), size=9, color=MUTED)
 
 
@@ -65,7 +71,6 @@ def run_report_v2(root: Path):
     a = atlas.stage_dir(root, "atlas")
     b = atlas.stage_dir(root, "benchmark")
     e = atlas.stage_dir(root, "exposure")
-    release = atlas.stage_dir(root, "report")
     atr, bench, exp = (
         read_json(p) for p in (a / "atlas.json", b / "benchmark.json", e / "exposure.json")
     )
@@ -74,12 +79,13 @@ def run_report_v2(root: Path):
         or exp["atlas_fingerprint"] != atr["fingerprint"]
     ):
         raise ValueError("Report evidence refers to different atlas generations")
-    output = root / "output/pdf/climateshield-v2-research.pdf"
+    output = root / CASE_STUDY
     output.parent.mkdir(parents=True, exist_ok=True)
     build = atlas.stage_key(
         [Path(__file__), a / "atlas.json", b / "benchmark.json", e / "exposure.json"], {}
     )
-    marker = release / "report.json"
+    marker = root / CASE_STUDY_MANIFEST
+    marker.parent.mkdir(parents=True, exist_ok=True)
     if marker.is_file() and output.is_file():
         old = read_json(marker)
         if old["fingerprint"] == build and old["sha256"] == sha256(output):
@@ -89,12 +95,13 @@ def run_report_v2(root: Path):
     after = atr["observations"].get("dadu-sep22")
     open_file = output.with_suffix(".tmp.pdf")
     c = canvas.Canvas(str(open_file), pagesize=A4)
-    c.setTitle("ClimateShield AI v2.0.0 | Historical SAR flood evidence")
-    c.setAuthor("ClimateShield AI project")
+    c.setTitle(PROJECT_TITLE)
+    c.setAuthor("ClimateShield project")
+    c.setSubject("Historical SAR flood observations, exposure and independent-event validation")
     page(
         c,
         1,
-        "CLIMATESHIELD AI / RESEARCH CASE STUDY",
+        PROJECT_TITLE,
         "Flood evidence in Dadu-Manchar",
         "Sindh, Pakistan | Historical Sentinel-1 observations on a fixed equal-area grid",
     )
@@ -149,12 +156,20 @@ def run_report_v2(root: Path):
             y - 12,
             comparison.get("reason", "September comparison withheld pending qualified pixels."),
         )
-    paragraph(
+    y = paragraph(
         c,
         42,
         y - 10,
-        "Map source: European Union, Copernicus EMS Global Flood Monitoring (2022). "
+        "Maps generated using Copernicus Emergency Management Service information (2022), "
+        "Global Flood Monitoring, European Union. Display classes are aggregated to 250 m. "
         "Unknown cells are excluded from temporal inference.",
+    )
+    source_link(
+        c,
+        42,
+        y - 11,
+        "Copernicus GFM attribution terms",
+        "https://ads.atmosphere.copernicus.eu/licences/cems-floods",
     )
     c.showPage()
 
@@ -201,13 +216,24 @@ def run_report_v2(root: Path):
         f"The cell-centre population alternative is {fmt(detail['population_cell_center'], 0)}. "
         "Both quantify sensitivity to assumptions. They are not probabilistic uncertainty bounds.",
     )
-    paragraph(
+    y = paragraph(
         c,
         42,
         y - 15,
         "Larkana is outside the pinned inventories and has no exposure estimate. District sums "
         "were checked against a whole-footprint calculation. Research follow-up screens by land support before sorting overlap.",
     )
+    y = paragraph(
+        c,
+        42,
+        y - 12,
+        "Inventory credit: WorldPop, University of Southampton (CC BY 4.0; Baobab COG mirror). "
+        "ESA WorldCover project 2021 (CC BY 4.0). Contains modified Copernicus Sentinel data (2021).",
+        size=9,
+    )
+    source_link(c, 42, y - 12, "WorldPop dataset", "https://doi.org/10.5258/SOTON/WP00839")
+    source_link(c, 128, y - 12, "ESA WorldCover", "https://esa-worldcover.org/en/data-access")
+    source_link(c, 220, y - 12, "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
     c.showPage()
 
     page(
@@ -215,19 +241,25 @@ def run_report_v2(root: Path):
         3,
         "VALIDATION / MODEL AND CALIBRATION",
         "What transfers across events",
-        "A 2022-trained logistic model with terrain and rainfall | Relative ranking",
+        "Validation of 2022-trained models | Average precision (AP)",
     )
     labels = ["Test scene", "Status", "Logistic AP", "Terrain AP", "Prevalence"]
-    col = [42, 159, 290, 379, 469]
+    col = [42, 185, 290, 379, 469]
     for x, label in zip(col, labels, strict=True):
         text(c, x, 647, label, size=9, face="Helvetica-Bold")
     y = 625
+    names = {
+        "dadu-aug22": "Dadu 2022 geographic holdout",
+        "dadu-aug24": "Dadu 2024 independent episode",
+        "dadu-sep25": "Dadu 2025 version-shift check",
+        "larkana-sep25": "Larkana 2025 terrain-only check",
+    }
     for key, row in bench["tests"].items():
         scores = row.get("metrics", {})
         logistic = scores.get("Logistic regression", {})
         terrain = scores.get("Terrain heuristic", {})
         vals = [
-            key,
+            names.get(key, key),
             row["status"],
             fmt(logistic.get("average_precision"), 3),
             fmt(terrain.get("average_precision"), 3),
@@ -242,7 +274,7 @@ def run_report_v2(root: Path):
         y - 18,
         "The 2022 north holdout was known before v2. Independent-event tests exclude 2022 "
         "development cells and their 5 km buffer. A v4.0.0 GFM version shift affects the 2025 comparison. "
-        "Different prevalences and eligible masks limit comparison of raw AP.",
+        "The Larkana logistic model uses terrain only. Different prevalences and eligible masks limit cross-event AP comparisons.",
     )
     paired = bench["tests"]["dadu-aug22"].get("paired_logistic_vs_terrain", {})
     interval = paired.get("interval")
@@ -255,6 +287,15 @@ def run_report_v2(root: Path):
             f"95% block interval [{fmt(interval[0], 3)}, {fmt(interval[1], 3)}].",
         )
     external = bench["tests"]["dadu-aug24"]
+    paired_external = external.get("paired_logistic_vs_terrain", {})
+    if external_interval := paired_external.get("interval"):
+        y = paragraph(
+            c,
+            42,
+            y - 9,
+            f"On the independent 2024 episode, logistic minus terrain AP was {paired_external['delta']:+.3f} "
+            f"(95% block interval {external_interval[0]:+.3f} to {external_interval[1]:+.3f}).",
+        )
     if "calibrated_diagnostic" in external:
         skill = external["calibrated_diagnostic"]["brier_skill"]
         interval2 = external.get("brier_skill_blocks", {}).get("interval")
@@ -292,10 +333,17 @@ def run_report_v2(root: Path):
         "Replay: install requirements-lock.txt, restore verified v1 inputs, then run "
         "python -m climateshield v2-acquire, v2-atlas, v2-benchmark, v2-exposure and v2-report.",
     )
+    source_link(
+        c,
+        42,
+        y - 8,
+        "Reproduction guide and source terms",
+        f"{REPOSITORY}/blob/v2.0.1/DATA_SOURCES.md",
+    )
     text(
         c,
         42,
-        max(64, y - 8),
+        max(62, y - 22),
         "Generated " + datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
         size=8,
         color=MUTED,
@@ -307,7 +355,7 @@ def run_report_v2(root: Path):
         "fingerprint": build,
         "atlas_fingerprint": atr["fingerprint"],
         "sha256": sha256(output),
-        "file": "climateshield-v2-research.pdf",
+        "file": output.name,
         "pages": 3,
         "source": "European Union, Copernicus EMS GFM",
     }

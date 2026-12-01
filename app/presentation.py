@@ -27,23 +27,17 @@ STYLE = """
 [data-testid="stAppViewContainer"] { background:#f5f8f5; }
 [data-testid="stHeader"] {background:#f5f8f5;}
 [data-testid="stAppDeployButton"] {display:none;}
-[data-testid="stMainBlockContainer"] { max-width:1350px; padding-top:2rem; padding-bottom:3rem; }
+[data-testid="stMainBlockContainer"] { max-width:1430px; padding-top:2rem; padding-bottom:3rem; }
 [data-testid="stSidebar"] { background:#e8f2ec; border-right:1px solid #d4e2da; }
 [data-testid="stSidebar"] label { color:#23453d; }
 [data-testid="stMetric"] { padding:0.85rem 1rem; color:#193934; min-height:6.6rem; }
 [data-testid="stMetricLabel"] { color:#405d54; font-size:.85rem; }
 [data-testid="stMetricValue"] { color:#183d34; font-size:1.7rem; }
-[data-testid="stSidebarContent"] [role="radiogroup"] { gap:.5rem; }
-.welcome { background:#173c33; color:#fff; border-radius:17px; padding:1.9rem 2.1rem 2.0rem; margin:.2rem 0 .75rem; }
-.welcome strong { font-size:.78rem; color:#d2e9db; letter-spacing:.1em; text-transform:uppercase; }
-.welcome h1 { color:#fff; font-size:clamp(1.9rem, 4vw, 3.55rem); line-height:1.10; margin:.38rem 0 .45rem; padding:0; letter-spacing:-.045em; }
-.welcome p { color:#e8f3ed; font-size:.96rem; margin:0; max-width:54ch; }
-.sidebar-mark { width:2.45rem; height:2.45rem; background:#1a5144; color:white; border-radius:11px; display:grid; place-items:center; font-weight:800; letter-spacing:-.07em; }
-.brand-name { color:#193934; font-size:1.1rem; font-weight:750; letter-spacing:-.035em; margin:.55rem 0 .15rem; }
-.brand-detail { color:#456357; font-size:.79rem; margin-bottom:.9rem; }
+[data-testid="stSidebarContent"] [role="radiogroup"] { gap:.4rem; }
+.brand-name { color:#193934; font-size:1.4rem; font-weight:750; letter-spacing:-.035em; margin:.55rem 0 .2rem; }
+.brand-detail { color:#456357; font-size:.81rem; margin-bottom:1rem; line-height:1.4; }
 @media (max-width:720px) {
   [data-testid="stMainBlockContainer"] { padding:1rem .8rem 2rem; }
-  .welcome { border-radius:12px; padding:1.2rem; }
 }
 </style>
 """

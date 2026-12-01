@@ -14,3 +14,7 @@ artifacts/*
 !.env.example
 output/
 docs/screenshots/.browser-*
+docs/screenshots/[0-9][0-9]-*.png
+docs/screenshots-v2/
+docs/SCREENSHOTS_V2.md
+docs/PORTFOLIO.md

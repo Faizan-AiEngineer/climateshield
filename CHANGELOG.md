@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+- Adopted the ClimateShield name and refreshed the navigation, reports and research documentation.
+- Added separate population and cropland views, made independent-event evaluation easier to find, and added a dedicated reliability view.
+- Added a desktop screenshot gallery and an attributed case study PDF. Analytical data, models, metrics and thresholds are unchanged from 2.0.0.
+
 ## 2.0.0 · local release candidate
 
 - Added four GFM bundles for historical comparison and independent-event transfer.

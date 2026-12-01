@@ -1,6 +1,6 @@
-# Security verification
+# Security
 
-Verified on 1 December 2026 in the isolated Python 3.13 Windows environment.
+The original local verification below was performed on 1 December 2026 in the isolated Python 3.13 Windows environment.
 
 | Check | Outcome |
 |---|---|

@@ -7,9 +7,10 @@ import pandas as pd
 import plotly.graph_objects as go
 import rasterio as rio
 import streamlit as st
-from presentation import TEAL, map_figure, theme
+from presentation import TEAL, horizontal_bars, map_figure, theme
 from rasterio.enums import Resampling
 
+from climateshield import CASE_STUDY, CASE_STUDY_MANIFEST
 from climateshield.evidence import approved_artifact
 from climateshield.processing import read_json
 from climateshield.registry import checked_output
@@ -49,7 +50,7 @@ def cells(path, digest):
     return pd.read_parquet(checked_output(path, digest))
 
 
-def display_map(frame, meta, shapes, value, mode, categories=None, colors=None):
+def display_map(frame, meta, shapes, value, mode, categories=None, colors=None, *, height=530):
     figure = map_figure(
         frame, {"grid": meta}, shapes, value, district="All pilot districts", mode=mode
     )
@@ -65,10 +66,15 @@ def display_map(frame, meta, shapes, value, mode, categories=None, colors=None):
             zmax=maximum,
             colorscale=bands,
             colorbar=dict(
-                tickvals=list(range(len(categories))), ticktext=categories, len=0.76, thickness=11
+                title=dict(text=""),
+                tickvals=list(range(len(categories))),
+                ticktext=categories,
+                len=0.76,
+                thickness=11,
             ),
             hovertemplate="Easting %{x:.1f} km<br>Northing %{y:.1f} km<extra></extra>",
         )
+    figure.update_layout(height=height)
     st.plotly_chart(figure, width="stretch", config={"displaylogo": False})
 
 
@@ -79,20 +85,84 @@ def atlas_workspace(root, shapes):
     )
     folder, data = stage(root, "atlas")
     regions = data["regions"]
-    region = st.selectbox("Region", list(regions), format_func=lambda key: regions[key]["name"])
+    collection = st.columns([1, 1, 1.2])
+    region = collection[0].selectbox(
+        "Region", list(regions), format_func=lambda key: regions[key]["name"]
+    )
     selected = {key: row for key, row in data["observations"].items() if row["region"] == region}
     if not selected:
         status_line(
             "Insufficient evidence", "No qualified acquisition is registered for this window."
         )
         return
-    collection = st.columns([1, 1])
-    date = collection[0].selectbox(
-        "Acquisition", list(selected), format_func=lambda key: selected[key]["date"]
-    )
-    view = collection[1].selectbox(
-        "Evidence layer", ["Observation quality", "Flood fraction", "Reliable land fraction"]
-    )
+    with collection[1]:
+        date = st.selectbox(
+            "Acquisition", list(selected), format_func=lambda key: selected[key]["date"]
+        )
+    with collection[2]:
+        view = st.selectbox(
+            "Evidence layer",
+            [
+                "Observation quality",
+                "Flood fraction",
+                "Reliable land fraction",
+                "Change on common observed land",
+            ],
+        )
+    grid = regions[region]["grid"]
+    outline = shapes if region == "dadu" else {}
+    if view == "Change on common observed land":
+        changes = data["comparison"].get(date)
+        if changes is None:
+            status_line(
+                "Insufficient evidence",
+                "No qualified date pair is registered for this acquisition.",
+            )
+            return
+        st.subheader(f"30 August and {pd.Timestamp(selected[date]['date']):%d %B %Y}")
+        status_line(
+            changes["status"],
+            changes.get(
+                "reason", f"{changes['common_land_km2']:,.1f} km² reliably observed on both dates."
+            ),
+        )
+        if changes["status"] != "Supported":
+            return
+        areas = changes["areas_km2"]
+        for card, (field, label) in zip(
+            st.columns(3),
+            (
+                ("persistent", "Persistent inundation"),
+                ("newly_mapped", "Newly mapped inundation"),
+                ("no_longer_mapped", "No longer mapped"),
+            ),
+            strict=True,
+        ):
+            card.metric(label, f"{areas[field]:,.1f} km²", border=True)
+        path = approved_artifact(folder, changes["file"], data["outputs"])
+        with rio.open(path) as source:
+            compared = source.read(
+                1, out_shape=(grid["height"], grid["width"]), resampling=Resampling.nearest
+            )
+        rows, columns = np.indices(compared.shape)
+        changes_frame = pd.DataFrame(
+            {"row": rows.ravel(), "col": columns.ravel(), "change": compared.ravel()}
+        )
+        display_map(
+            changes_frame,
+            grid,
+            outline,
+            "change",
+            "coverage",
+            CHANGE,
+            ("#e1e8e4", "#baced0", "#06544c", "#d1a05f", "#8286ad"),
+            height=476,
+        )
+        st.caption(
+            "Map: European Union, Copernicus EMS Global Flood Monitoring (2022). District outlines: WFP/OCHA COD-AB."
+        )
+        st.dataframe(pd.Series(areas, name="Area (km²)").rename_axis("Class"))
+        return
     row = selected[date]
     status_line(
         row["status"],
@@ -114,8 +184,6 @@ def atlas_workspace(root, shapes):
     try:
         name = row["table"]
         frame = cells(approved_artifact(folder, name, data["outputs"]), data["outputs"][name])
-        outline = shapes if region == "dadu" else {}
-        grid = regions[region]["grid"]
         if view == "Observation quality":
             display_map(frame, grid, outline, "dominant", "coverage", NAMES, COLORS)
         else:
@@ -143,35 +211,6 @@ def atlas_workspace(root, shapes):
         st.write(
             f"{union['ever_mapped_flood_km2']:,.1f} km² ever mapped as flood across {date_labels}."
         )
-    if date in data["comparison"]:
-        changes = data["comparison"][date]
-        st.subheader("Change on common observed land")
-        status_line(
-            changes["status"],
-            changes.get(
-                "reason", f"{changes['common_land_km2']:,.1f} km² is reliable in both acquisitions."
-            ),
-        )
-        if changes["status"] == "Supported":
-            path = approved_artifact(folder, changes["file"], data["outputs"])
-            with rio.open(path) as source:
-                compared = source.read(
-                    1, out_shape=(grid["height"], grid["width"]), resampling=Resampling.nearest
-                )
-            rows, columns = np.indices(compared.shape)
-            changes_frame = pd.DataFrame(
-                {"row": rows.ravel(), "col": columns.ravel(), "change": compared.ravel()}
-            )
-            display_map(
-                changes_frame,
-                grid,
-                outline,
-                "change",
-                "coverage",
-                CHANGE,
-                ("#e1e8e4", "#baced0", "#06544c", "#d1a05f", "#8286ad"),
-            )
-            st.dataframe(pd.Series(changes["areas_km2"], name="Area (km²)").rename_axis("Class"))
     e_folder = root / "artifacts/v2/exposure"
     if (e_folder / "exposure.json").is_file():
         exposure = read_json(e_folder / "exposure.json")
@@ -194,8 +233,8 @@ def atlas_workspace(root, shapes):
                     )
 
 
-def transfer_workspace(root):
-    st.title("Transfer and reliability")
+def transfer_workspace(root, *, reliability):
+    st.title("Reliability and uncertainty" if reliability else "Model laboratory")
     st.caption(
         "Spatially separated 2022 training and calibration. Independent episodes were reserved for evaluation."
     )
@@ -204,6 +243,7 @@ def transfer_workspace(root):
     selection = st.selectbox(
         "Evaluation scene",
         list(tests),
+        index=list(tests).index("dadu-aug24"),
         format_func=lambda s: {
             "dadu-aug22": "Dadu · 2022 frozen geographic holdout",
             "dadu-aug24": "Dadu · 2024 independent episode",
@@ -223,95 +263,53 @@ def transfer_workspace(root):
         c[1].metric("Flood cells", f"{support['flood']:,}", border=True)
         c[2].metric("Spatial blocks", f"{support['blocks']:,}", border=True)
     st.warning(results["probability_reason"])
-    if trial.get("metrics"):
-        tabs = st.tabs(["Model comparison", "Calibration and abstention", "Explanation"])
-        with tabs[0]:
-            metrics = pd.DataFrame.from_dict(trial["metrics"], orient="index")
+    if not trial.get("metrics"):
+        return
+    if not reliability:
+        metrics = pd.DataFrame.from_dict(trial["metrics"], orient="index")
+        metrics.index.name = "Model"
+        chart, summary = st.columns([1.15, 1])
+        with chart:
+            st.subheader(
+                "Independent test performance" if selection == "dadu-aug24" else "Test performance"
+            )
+            st.plotly_chart(
+                horizontal_bars(
+                    metrics.reset_index(),
+                    "average_precision",
+                    "Model",
+                    "Average precision",
+                    height=315,
+                ),
+                width="stretch",
+                config={"displaylogo": False},
+            )
+        with summary:
+            st.subheader("Benchmark metrics")
             st.dataframe(
                 metrics[
                     ["average_precision", "roc_auc", "brier", "brier_skill", "sample_prevalence"]
                 ],
                 width="stretch",
+                column_config={
+                    "average_precision": "Average precision",
+                    "roc_auc": "ROC AUC",
+                    "brier": "Brier",
+                    "brier_skill": "Brier skill",
+                    "sample_prevalence": "Prevalence",
+                },
             )
             paired = trial.get("paired_logistic_vs_terrain", {})
             if "interval" in paired:
                 low, high = paired["interval"]
                 st.write(
-                    f"Paired logistic-minus-terrain AP {paired['delta']:+.3f} "
+                    f"Logistic minus terrain AP: {paired['delta']:+.3f} "
                     f"(95% spatial block interval {low:+.3f} to {high:+.3f})."
                 )
-            if selection in results["paired_events"]:
-                st.subheader("Common-cell comparison with 2022")
+        if selection in results["paired_events"]:
+            with st.expander("Common-cell comparison with 2022"):
                 st.json(results["paired_events"][selection], expanded=False)
-        with tabs[1]:
-            calibration = trial.get("reliability")
-            if calibration:
-                points = pd.DataFrame(calibration)
-                chart = go.Figure(
-                    go.Scatter(
-                        x=points.prediction,
-                        y=points.observed,
-                        mode="markers+lines",
-                        line=dict(color=TEAL),
-                        name="Diagnostic",
-                    )
-                )
-                chart.add_scatter(
-                    x=[0, 1],
-                    y=[0, 1],
-                    mode="lines",
-                    line=dict(color="#7c8b84", dash="dash"),
-                    name="Reference agreement",
-                )
-                chart.update_xaxes(title="Diagnostic binned calibration score")
-                chart.update_yaxes(title="Observed label frequency")
-                st.plotly_chart(theme(chart, 350, True), width="stretch")
-                interval = trial.get("brier_skill_blocks", {}).get("interval")
-                skill = trial["calibrated_diagnostic"]["brier_skill"]
-                if interval:
-                    st.write(
-                        f"Diagnostic Brier skill {skill:+.3f}. Spatial block interval "
-                        f"{interval[0]:+.3f} to {interval[1]:+.3f}."
-                    )
-                diagnostic = trial["calibration_intercept_slope"]
-                if "slope" in diagnostic:
-                    st.caption(
-                        f"Calibration intercept {diagnostic['intercept']:+.2f} · slope {diagnostic['slope']:.2f}"
-                    )
-                st.dataframe(pd.DataFrame(trial["selective"]), width="stretch", hide_index=True)
-                st.caption(
-                    "Error and flood retention use the retained cells. Thresholds were fixed on calibration data."
-                )
-                score_name = f"scores-{selection}.parquet"
-                if score_name in results["outputs"] and len(trial["selective"]) > 1:
-                    atlas_folder, atlas_data = stage(root, "atlas")
-                    score = cells(
-                        approved_artifact(result_folder, score_name, results["outputs"]),
-                        results["outputs"][score_name],
-                    ).copy()
-                    cutoff = trial["selective"][1]["distance_limit"]
-                    score["retention_class"] = np.where(score["distance"] <= cutoff, 0, 1)
-                    region_id = atlas_data["observations"][selection]["region"]
-                    st.subheader("Applicability on evaluated cells")
-                    display_map(
-                        score,
-                        atlas_data["regions"][region_id]["grid"],
-                        {},
-                        "retention_class",
-                        "coverage",
-                        ("Retained", "Withheld by feature distance"),
-                        ("#147a6b", "#ce916b"),
-                    )
-                    st.caption(
-                        "Blank areas are outside this evaluated sample. Distance flags can reveal covariate shift but do not certify accuracy."
-                    )
-
-            else:
-                status_line(
-                    "Unsupported",
-                    "A separate calibration analysis is unavailable for this terrain-only comparison.",
-                )
-        with tabs[2]:
+        with st.expander("Model coefficients and local explanation"):
             st.subheader("Dadu logistic model coefficients")
             st.dataframe(
                 pd.Series(
@@ -329,25 +327,117 @@ def transfer_workspace(root):
             st.caption(
                 "Coefficients describe fitted associations with observed labels. They do not establish causes."
             )
-    st.subheader("Feature ablation on the same 2022 cells")
-    st.dataframe(
-        pd.DataFrame.from_dict(results["ablation"], orient="index")[["test_n", "ap"]],
-        width="stretch",
-    )
+        with st.expander("Feature ablation on the same 2022 cells"):
+            st.dataframe(
+                pd.DataFrame.from_dict(results["ablation"], orient="index")[["test_n", "ap"]],
+                width="stretch",
+            )
+        return
+
+    calibration = trial.get("reliability")
+    if calibration:
+        chart_col, detail = st.columns([1.05, 1])
+        with chart_col:
+            st.subheader("Calibration diagnostic")
+            points = pd.DataFrame(calibration)
+            chart = go.Figure(
+                go.Scatter(
+                    x=points.prediction,
+                    y=points.observed,
+                    mode="markers+lines",
+                    line=dict(color=TEAL),
+                    name="Diagnostic",
+                )
+            )
+            chart.add_scatter(
+                x=[0, 1],
+                y=[0, 1],
+                mode="lines",
+                line=dict(color="#7c8b84", dash="dash"),
+                name="Reference agreement",
+            )
+            chart.update_xaxes(title="Diagnostic binned calibration score")
+            chart.update_yaxes(title="Observed label frequency")
+            st.plotly_chart(theme(chart, 350, True), width="stretch")
+            interval = trial.get("brier_skill_blocks", {}).get("interval")
+            skill = trial["calibrated_diagnostic"]["brier_skill"]
+            if interval:
+                st.write(
+                    f"Diagnostic Brier skill {skill:+.3f}. Spatial block interval "
+                    f"{interval[0]:+.3f} to {interval[1]:+.3f}."
+                )
+            diagnostic = trial["calibration_intercept_slope"]
+            if "slope" in diagnostic:
+                st.caption(
+                    f"Calibration intercept {diagnostic['intercept']:+.2f} · slope {diagnostic['slope']:.2f}"
+                )
+        with detail:
+            st.subheader("Error and coverage under abstention")
+            selective = pd.DataFrame(trial["selective"])
+            st.dataframe(
+                selective[["coverage", "retained", "flood_retention", "balanced_error"]],
+                width="stretch",
+                hide_index=True,
+                column_config={
+                    "coverage": st.column_config.NumberColumn("Coverage", format="percent"),
+                    "retained": "Cells retained",
+                    "flood_retention": st.column_config.NumberColumn(
+                        "Flood retained", format="percent"
+                    ),
+                    "balanced_error": st.column_config.NumberColumn(
+                        "Balanced error", format="%.3f"
+                    ),
+                },
+            )
+            st.caption(
+                "Error and flood retention use the retained cells. Thresholds were fixed on calibration data."
+            )
+            with st.expander("Full threshold diagnostics"):
+                st.dataframe(selective, width="stretch", hide_index=True)
+        score_name = f"scores-{selection}.parquet"
+        if score_name in results["outputs"] and len(trial["selective"]) > 1:
+            atlas_folder, atlas_data = stage(root, "atlas")
+            score = cells(
+                approved_artifact(result_folder, score_name, results["outputs"]),
+                results["outputs"][score_name],
+            ).copy()
+            cutoff = trial["selective"][1]["distance_limit"]
+            score["retention_class"] = np.where(score["distance"] <= cutoff, 0, 1)
+            region_id = atlas_data["observations"][selection]["region"]
+            st.subheader("Applicability on evaluated cells")
+            display_map(
+                score,
+                atlas_data["regions"][region_id]["grid"],
+                {},
+                "retention_class",
+                "coverage",
+                ("Retained", "Withheld by feature distance"),
+                ("#147a6b", "#ce916b"),
+            )
+            st.caption(
+                "Blank areas are outside this evaluated sample. Distance flags can reveal covariate shift but do not certify accuracy."
+            )
+
+    else:
+        status_line(
+            "Unsupported",
+            "A separate calibration analysis is unavailable for this terrain-only comparison.",
+        )
 
 
 def v2_downloads(root: Path):
-    marker = root / "artifacts/v2/report/report.json"
-    pdf = root / "output/pdf/climateshield-v2-research.pdf"
+    marker = root / CASE_STUDY_MANIFEST
+    pdf = root / CASE_STUDY
+    st.subheader("Case study and v2 evidence")
     if marker.is_file() and pdf.is_file():
         try:
             metadata = read_json(marker)
             value = checked_output(pdf, metadata["sha256"], 20 * 1024**2).read_bytes()
             st.download_button(
-                "v2 research case study (PDF)", value, file_name=pdf.name, mime="application/pdf"
+                "Research case study (PDF)", value, file_name=pdf.name, mime="application/pdf"
             )
         except (OSError, ValueError, KeyError):
-            st.caption("The v2 report failed its checksum.")
+            st.caption("The case study failed its checksum.")
 
     benchmarks = root / "artifacts/v2/benchmark"
     exposure = root / "artifacts/v2/exposure"
