@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- Fixed YAML parsing of the pinned dependency installation step in GitHub Actions. This is the first published GitHub release.
+
 ## 2.0.1
 
 - Adopted the ClimateShield name and refreshed the navigation, reports and research documentation.

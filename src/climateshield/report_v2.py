@@ -338,7 +338,7 @@ def run_report_v2(root: Path):
         42,
         y - 8,
         "Reproduction guide and source terms",
-        f"{REPOSITORY}/blob/v2.0.1/DATA_SOURCES.md",
+        f"{REPOSITORY}/blob/v2.0.2/DATA_SOURCES.md",
     )
     text(
         c,
